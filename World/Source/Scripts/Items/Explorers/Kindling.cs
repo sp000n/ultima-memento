@@ -9,63 +9,63 @@ namespace Server.Items
 {
 	public class Kindling : Item
 	{
-		public override string DefaultDescription{ get{ return "Kindling can be used by proficient campers, to make a campfire. The fire can then be used by adventurers, to recovery health and stamina much quicker. There cannot be any enemies nearby for anyone to benefit from the effects."; } }
+		public override string DefaultDescription { get { return "Kindling can be used by proficient campers, to make a campfire. The fire can then be used by adventurers, to recovery health and stamina much quicker. There cannot be any enemies nearby for anyone to benefit from the effects."; } }
 
 		[Constructable]
-		public Kindling() : this( 1 )
+		public Kindling() : this(1)
 		{
 		}
 
 		[Constructable]
-		public Kindling( int amount ) : base( 0xDE1 )
+		public Kindling(int amount) : base(0xDE1)
 		{
 			Stackable = true;
 			Weight = 1.0;
 			Amount = amount;
 		}
 
-		public Kindling( Serial serial ) : base( serial )
+		public Kindling(Serial serial) : base(serial)
 		{
 		}
 
-		public override void Serialize( GenericWriter writer )
+		public override void Serialize(GenericWriter writer)
 		{
-			base.Serialize( writer );
-			writer.Write( (int) 0 ); // version
+			base.Serialize(writer);
+			writer.Write((int)0); // version
 		}
 
-		public override void Deserialize( GenericReader reader )
+		public override void Deserialize(GenericReader reader)
 		{
-			base.Deserialize( reader );
+			base.Deserialize(reader);
 			int version = reader.ReadInt();
 		}
 
-		public static bool EnemiesNearby( Mobile from )
+		public static bool EnemiesNearby(Mobile from)
 		{
-			if ( from is PlayerMobile && from.Combatant != null && from.InRange( from.Combatant.Location, 20 ) && from.Combatant.InLOS( from ) )
+			if (from is PlayerMobile && from.Combatant != null && from.InRange(from.Combatant.Location, 20) && from.Combatant.InLOS(from))
 				return true;
 
-			foreach( Mobile m in from.GetMobilesInRange( 20 ) )
+			foreach (Mobile m in from.GetMobilesInRange(20))
 			{
-				if ( m is BaseCreature && !BaseCreature.IsCitizen( m ) && !((BaseCreature)m).Controlled && !((BaseCreature)m).Summoned && ((BaseCreature)m).FightMode == FightMode.Closest )
+				if (m is BaseCreature && !BaseCreature.IsCitizen(m) && !((BaseCreature)m).Controlled && !((BaseCreature)m).Summoned && ((BaseCreature)m).FightMode == FightMode.Closest)
 					return true;
 			}
 
 			return false;
 		}
 
-		public static bool CampAllowed( Mobile from )
+		public static bool CampAllowed(Mobile from)
 		{
-			if ( from.Region.IsPartOf( typeof( PublicRegion ) ) )
+			if (from.Region.IsPartOf(typeof(PublicRegion)))
 				return false;
 
-			if ( from.Region.IsPartOf( typeof( ProtectedRegion ) ) )
+			if (from.Region.IsPartOf(typeof(ProtectedRegion)))
 				return false;
 
-			if ( from.Region.IsPartOf( typeof( PirateRegion ) ) )
+			if (from.Region.IsPartOf(typeof(PirateRegion)))
 				return false;
 
-			if ( from.Region.IsPartOf( typeof( SafeRegion ) ) )
+			if (from.Region.IsPartOf(typeof(SafeRegion)))
 				return false;
 
 			return true;
@@ -73,13 +73,13 @@ namespace Server.Items
 
 		private bool CampsNearby()
 		{
-			foreach( Item i in GetItemsInRange( 20 ) )
+			foreach (Item i in GetItemsInRange(20))
 			{
-				if ( i is Campfire )
+				if (i is Campfire)
 				{
 					Campfire fire = (Campfire)i;
 
-					if ( fire.Status != CampfireStatus.Off )
+					if (fire.Status != CampfireStatus.Off)
 						return true;
 				}
 			}
@@ -87,124 +87,127 @@ namespace Server.Items
 			return false;
 		}
 
-		public static void RaiseCamping( Mobile m )
+		public static void RaiseCamping(Mobile m)
 		{
 			int cycle = 10;
 
-			while ( cycle > 0 )
+			while (cycle > 0)
 			{
 				cycle--;
-				m.CheckSkill( SkillName.Camping, 0, 125 );
+				m.CheckSkill(SkillName.Camping, 0, 125);
 			}
 		}
 
-		public override void OnDoubleClick( Mobile from )
+		public override void OnDoubleClick(Mobile from)
 		{
-			if ( from is PlayerMobile )
+			if (from is PlayerMobile)
 			{
 				PlayerMobile pm = (PlayerMobile)from;
 
-				if ( !this.VerifyMove( from ) )
+				if (!this.VerifyMove(from))
 					return;
 
-				bool inCombat = ( from.Combatant != null && from.InRange( from.Combatant.Location, 20 ) && from.Combatant.InLOS( from ) );
+				bool inCombat = (from.Combatant != null && from.InRange(from.Combatant.Location, 20) && from.Combatant.InLOS(from));
 
-				if ( !from.InRange( this.GetWorldLocation(), 2 ) )
+				if (!from.InRange(this.GetWorldLocation(), 2))
 				{
-					from.LocalOverheadMessage( MessageType.Regular, 0x3B2, 1019045 ); // I can't reach that.
+					from.LocalOverheadMessage(MessageType.Regular, 0x3B2, 1019045); // I can't reach that.
 					return;
 				}
-				else if ( Server.Misc.Worlds.IsOnBoat( from ) )
+				/*				else if ( Server.Misc.Worlds.IsOnBoat( from ) )
+								{
+									from.SendMessage( "You cannot start a campfire on a boat." );   // You certainly can!
+									return;
+								}
+				*/
+				else if (inCombat)
 				{
-					from.SendMessage( "You cannot start a campfire on a boat." );
+					from.SendMessage("You cannot start a campfire while in combat.");
 					return;
 				}
-				else if ( inCombat )
+				/*				else if ( CampsNearby() )
+								{
+									from.SendMessage( "There is already a camp nearby!" ); / So what? Pyro.
+								}
+				*/
+				/*				else if ( EnemiesNearby( from ) )
+								{
+									from.SendMessage( "It is not safe enough to setup camp!" ); // Safety is a choice.
+								}
+				*/
+				else if (DateTime.Now >= pm.Camp)
 				{
-					from.SendMessage( "You cannot start a campfire while in combat." );
-					return;
-				}
-				else if ( CampsNearby() )
-				{
-					from.SendMessage( "There is already a camp nearby!" );
-				}
-				else if ( EnemiesNearby( from ) )
-				{
-					from.SendMessage( "It is not safe enough to setup camp!" );
-				}
-				else if ( DateTime.Now >= pm.Camp )
-				{
-					Point3D fireLocation = GetFireLocation( from );
+					Point3D fireLocation = GetFireLocation(from);
 
-					if ( fireLocation == Point3D.Zero )
+					if (fireLocation == Point3D.Zero)
 					{
-						from.SendLocalizedMessage( 501695 ); // There is not a spot nearby to place your campfire.
+						from.SendLocalizedMessage(501695); // There is not a spot nearby to place your campfire.
 					}
-					else if ( !from.CheckSkill( SkillName.Camping, 0.0, 100.0 ) )
+					else if (!from.CheckSkill(SkillName.Camping, 0.0, 100.0))
 					{
-						Server.Items.Kindling.RaiseCamping( from );
-						from.SendLocalizedMessage( 501696 ); // You fail to ignite the campfire.
+						Server.Items.Kindling.RaiseCamping(from);
+						from.SendLocalizedMessage(501696); // You fail to ignite the campfire.
 					}
 					else
 					{
-						Server.Items.Kindling.RaiseCamping( from );
+						Server.Items.Kindling.RaiseCamping(from);
 						Consume();
 
-						if ( !this.Deleted && this.Parent == null )
-							from.PlaceInBackpack( this );
+						if (!this.Deleted && this.Parent == null)
+							from.PlaceInBackpack(this);
 
-						new Campfire().MoveToWorld( fireLocation, from.Map );
-						pm.Camp = DateTime.Now + TimeSpan.FromMinutes( 10.0 );
+						new Campfire().MoveToWorld(fireLocation, from.Map);
+						pm.Camp = DateTime.Now + TimeSpan.FromMinutes(0.01); // No time like the present.
 					}
 				}
 				else
 				{
-					from.SendMessage( "You can only build a campfire every 10 minutes!" );
+					from.SendMessage("You can only build a campfire every 10 minutes!");
 				}
 			}
 		}
 
-		private Point3D GetFireLocation( Mobile from )
+		private Point3D GetFireLocation(Mobile from)
 		{
-			if ( !CampAllowed( from ) )
+			if (!CampAllowed(from))
 				return Point3D.Zero;
 
-			if ( this.Parent == null )
+			if (this.Parent == null)
 				return this.Location;
 
-			ArrayList list = new ArrayList( 4 );
+			ArrayList list = new ArrayList(4);
 
-			AddOffsetLocation( from,  0, -1, list );
-			AddOffsetLocation( from, -1,  0, list );
-			AddOffsetLocation( from,  0,  1, list );
-			AddOffsetLocation( from,  1,  0, list );
+			AddOffsetLocation(from, 0, -1, list);
+			AddOffsetLocation(from, -1, 0, list);
+			AddOffsetLocation(from, 0, 1, list);
+			AddOffsetLocation(from, 1, 0, list);
 
-			if ( list.Count == 0 )
+			if (list.Count == 0)
 				return Point3D.Zero;
 
-			int idx = Utility.Random( list.Count );
-			return (Point3D) list[idx];
+			int idx = Utility.Random(list.Count);
+			return (Point3D)list[idx];
 		}
 
-		private void AddOffsetLocation( Mobile from, int offsetX, int offsetY, ArrayList list )
+		private void AddOffsetLocation(Mobile from, int offsetX, int offsetY, ArrayList list)
 		{
 			Map map = from.Map;
 
 			int x = from.X + offsetX;
 			int y = from.Y + offsetY;
 
-			Point3D loc = new Point3D( x, y, from.Z );
+			Point3D loc = new Point3D(x, y, from.Z);
 
-			if ( map.CanFit( loc, 1 ) && from.InLOS( loc ) )
+			if (map.CanFit(loc, 1) && from.InLOS(loc))
 			{
-				list.Add( loc );
+				list.Add(loc);
 			}
 			else
 			{
-				loc = new Point3D( x, y, map.GetAverageZ( x, y ) );
+				loc = new Point3D(x, y, map.GetAverageZ(x, y));
 
-				if ( map.CanFit( loc, 1 ) && from.InLOS( loc ) )
-					list.Add( loc );
+				if (map.CanFit(loc, 1) && from.InLOS(loc))
+					list.Add(loc);
 			}
 		}
 	}
