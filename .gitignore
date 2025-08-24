@@ -48,8 +48,9 @@ Backups/
 ClientDataFiles/
 World/Backups
 World/Data/Obsolete
-World/Saves
+World/Saves/**
 World/Scripts/Obsolete
 World.exe
 World.exe.config
 src/World.exe - Shortcut
+World/Data/Files
