@@ -21,12 +21,12 @@ namespace Server.Engines.Harvest
 
 		public HarvestDefinition OreAndStone
 		{
-			get{ return m_OreAndStone; }
+			get { return m_OreAndStone; }
 		}
 
 		public HarvestDefinition Sand
 		{
-			get{ return m_Sand; }
+			get { return m_Sand; }
 		}
 
 		protected Mining()
@@ -37,17 +37,17 @@ namespace Server.Engines.Harvest
 			#region Mining for ore and stone
 			HarvestDefinition oreAndStone = m_OreAndStone = new HarvestDefinition();
 
-			// Resource banks are every 8x8 tiles
-			oreAndStone.BankWidth = 8;
-			oreAndStone.BankHeight = 8;
+			// Resource banks are every 8x8 tiles. Changed to 4x4
+			oreAndStone.BankWidth = 4;
+			oreAndStone.BankHeight = 4;
 
 			// Every bank holds from 5 to 17 ore
 			oreAndStone.MinTotal = 5;
 			oreAndStone.MaxTotal = 17;
 
 			// A resource bank will respawn its content every 10 to 20 minutes
-			oreAndStone.MinRespawn = TimeSpan.FromMinutes( 10.0 );
-			oreAndStone.MaxRespawn = TimeSpan.FromMinutes( 20.0 );
+			oreAndStone.MinRespawn = TimeSpan.FromMinutes(10.0);
+			oreAndStone.MaxRespawn = TimeSpan.FromMinutes(20.0);
 
 			// Skill checking is done on the Mining skill
 			oreAndStone.Skill = SkillName.Mining;
@@ -63,11 +63,11 @@ namespace Server.Engines.Harvest
 			oreAndStone.ConsumedPerIslesDreadHarvest = oreAndStone.ConsumedPerHarvest + (int)Math.Ceiling(oreAndStone.ConsumedPerHarvest / 2d) + 2;
 
 			// The digging effect
-			oreAndStone.EffectActions = new int[]{ 11 };
-			oreAndStone.EffectSounds = new int[]{ 0x125, 0x126 };
-			oreAndStone.EffectCounts = new int[]{ 1 };
-			oreAndStone.EffectDelay = TimeSpan.FromSeconds( 1.8 );
-			oreAndStone.EffectSoundDelay = TimeSpan.FromSeconds( 0.9 );
+			oreAndStone.EffectActions = new int[] { 11 };
+			oreAndStone.EffectSounds = new int[] { 0x125, 0x126 };
+			oreAndStone.EffectCounts = new int[] { 1 };
+			oreAndStone.EffectDelay = TimeSpan.FromSeconds(1.8);
+			oreAndStone.EffectSoundDelay = TimeSpan.FromSeconds(0.9);
 
 			oreAndStone.NoResourcesMessage = 503040; // There is no metal here to mine.
 			oreAndStone.DoubleHarvestMessage = 503042; // Someone has gotten to the metal before you.
@@ -79,15 +79,15 @@ namespace Server.Engines.Harvest
 
 			res = new HarvestResource[]
 				{
-					new HarvestResource( 00.0, 00.0, 85.0, "", typeof( IronOre ),			typeof( Granite ) ),
-					new HarvestResource( 65.0, 25.0, 105.0, "", typeof( DullCopperOre ),	typeof( DullCopperGranite ),	typeof( DullCopperElemental ) ),
-					new HarvestResource( 70.0, 30.0, 110.0, "", typeof( ShadowIronOre ),	typeof( ShadowIronGranite ),	typeof( ShadowIronElemental ) ),
-					new HarvestResource( 75.0, 35.0, 115.0, "", typeof( CopperOre ),		typeof( CopperGranite ),		typeof( CopperElemental ) ),
-					new HarvestResource( 80.0, 40.0, 120.0, "", typeof( BronzeOre ),		typeof( BronzeGranite ),		typeof( BronzeElemental ) ),
-					new HarvestResource( 85.0, 45.0, 125.0, "", typeof( GoldOre ),			typeof( GoldGranite ),			typeof( GoldenElemental ) ),
-					new HarvestResource( 90.0, 50.0, 130.0, "", typeof( AgapiteOre ),		typeof( AgapiteGranite ),		typeof( AgapiteElemental ) ),
-					new HarvestResource( 95.0, 55.0, 135.0, "", typeof( VeriteOre ),		typeof( VeriteGranite ),		typeof( VeriteElemental ) ),
-					new HarvestResource( 99.0, 59.0, 139.0, "", typeof( ValoriteOre ),		typeof( ValoriteGranite ),		typeof( ValoriteElemental ) ),
+					new HarvestResource( 00.0, 00.0, 85.0, "", typeof( IronOre ),           typeof( Granite ) ),
+					new HarvestResource( 65.0, 25.0, 105.0, "", typeof( DullCopperOre ),    typeof( DullCopperGranite ),    typeof( DullCopperElemental ) ),
+					new HarvestResource( 70.0, 30.0, 110.0, "", typeof( ShadowIronOre ),    typeof( ShadowIronGranite ),    typeof( ShadowIronElemental ) ),
+					new HarvestResource( 75.0, 35.0, 115.0, "", typeof( CopperOre ),        typeof( CopperGranite ),        typeof( CopperElemental ) ),
+					new HarvestResource( 80.0, 40.0, 120.0, "", typeof( BronzeOre ),        typeof( BronzeGranite ),        typeof( BronzeElemental ) ),
+					new HarvestResource( 85.0, 45.0, 125.0, "", typeof( GoldOre ),          typeof( GoldGranite ),          typeof( GoldenElemental ) ),
+					new HarvestResource( 90.0, 50.0, 130.0, "", typeof( AgapiteOre ),       typeof( AgapiteGranite ),       typeof( AgapiteElemental ) ),
+					new HarvestResource( 95.0, 55.0, 135.0, "", typeof( VeriteOre ),        typeof( VeriteGranite ),        typeof( VeriteElemental ) ),
+					new HarvestResource( 99.0, 59.0, 139.0, "", typeof( ValoriteOre ),      typeof( ValoriteGranite ),      typeof( ValoriteElemental ) ),
 				};
 
 			veins = new HarvestVein[]
@@ -106,7 +106,7 @@ namespace Server.Engines.Harvest
 			oreAndStone.Resources = res;
 			oreAndStone.Veins = veins;
 
-			if ( Core.ML )
+			if (Core.ML)
 			{
 				oreAndStone.BonusResources = new BonusHarvestResource[]
 				{
@@ -126,7 +126,7 @@ namespace Server.Engines.Harvest
 			oreAndStone.RaceBonus = Core.ML;
 			oreAndStone.RandomizeVeins = Core.ML;
 
-			Definitions.Add( oreAndStone );
+			Definitions.Add(oreAndStone);
 			#endregion
 
 			#region Mining for sand
@@ -141,8 +141,8 @@ namespace Server.Engines.Harvest
 			sand.MaxTotal = 12;
 
 			// A resource bank will respawn its content every 10 to 20 minutes
-			sand.MinRespawn = TimeSpan.FromMinutes( 10.0 );
-			sand.MaxRespawn = TimeSpan.FromMinutes( 20.0 );
+			sand.MinRespawn = TimeSpan.FromMinutes(10.0);
+			sand.MaxRespawn = TimeSpan.FromMinutes(20.0);
 
 			// Skill checking is done on the Mining skill
 			sand.Skill = SkillName.Mining;
@@ -155,14 +155,14 @@ namespace Server.Engines.Harvest
 
 			// One sand per harvest action
 			sand.ConsumedPerHarvest = 1 * MyServerSettings.Resources();
-			sand.ConsumedPerIslesDreadHarvest = sand.ConsumedPerHarvest + (int)(sand.ConsumedPerHarvest/2) + 2;
+			sand.ConsumedPerIslesDreadHarvest = sand.ConsumedPerHarvest + (int)(sand.ConsumedPerHarvest / 2) + 2;
 
 			// The digging effect
-			sand.EffectActions = new int[]{ 11 };
-			sand.EffectSounds = new int[]{ 0x125, 0x126 };
-			sand.EffectCounts = new int[]{ 6 };
-			sand.EffectDelay = TimeSpan.FromSeconds( 1.6 );
-			sand.EffectSoundDelay = TimeSpan.FromSeconds( 0.9 );
+			sand.EffectActions = new int[] { 11 };
+			sand.EffectSounds = new int[] { 0x125, 0x126 };
+			sand.EffectCounts = new int[] { 6 };
+			sand.EffectDelay = TimeSpan.FromSeconds(1.6);
+			sand.EffectSoundDelay = TimeSpan.FromSeconds(0.9);
 
 			sand.NoResourcesMessage = 1044629; // There is no sand here to mine.
 			sand.DoubleHarvestMessage = 1044629; // There is no sand here to mine.
@@ -185,91 +185,91 @@ namespace Server.Engines.Harvest
 			sand.Resources = res;
 			sand.Veins = veins;
 
-			Definitions.Add( sand );
+			Definitions.Add(sand);
 			#endregion
 		}
 
-		public override Type GetResourceType( Mobile from, Item tool, HarvestDefinition def, Map map, Point3D loc, HarvestResource resource )
+		public override Type GetResourceType(Mobile from, Item tool, HarvestDefinition def, Map map, Point3D loc, HarvestResource resource)
 		{
-			if ( def == m_OreAndStone )
+			if (def == m_OreAndStone)
 			{
 				PlayerMobile pm = from as PlayerMobile;
-				if ( pm != null && pm.StoneMining && pm.ToggleMiningStone && from.Skills[SkillName.Mining].Base >= 100.0 && 0.1 > Utility.RandomDouble() )
+				if (pm != null && pm.StoneMining && pm.ToggleMiningStone && from.Skills[SkillName.Mining].Base >= 100.0 && 0.1 > Utility.RandomDouble())
 					return resource.Types[1];
 
 				return resource.Types[0];
 			}
 
-			return base.GetResourceType( from, tool, def, map, loc, resource );
+			return base.GetResourceType(from, tool, def, map, loc, resource);
 		}
 
-		public override bool CheckHarvest( Mobile from, Item tool )
+		public override bool CheckHarvest(Mobile from, Item tool)
 		{
-			if ( !base.CheckHarvest( from, tool ) )
+			if (!base.CheckHarvest(from, tool))
 				return false;
 
-			if ( from.Mounted )
+			if (from.Mounted)
 			{
-				from.SendLocalizedMessage( 501864 ); // You can't mine while riding.
+				from.SendLocalizedMessage(501864); // You can't mine while riding.
 				return false;
 			}
-			else if ( from.IsBodyMod && !from.Body.IsHuman && from.RaceID < 1 )
+			else if (from.IsBodyMod && !from.Body.IsHuman && from.RaceID < 1)
 			{
-				from.SendLocalizedMessage( 501865 ); // You can't mine while polymorphed.
+				from.SendLocalizedMessage(501865); // You can't mine while polymorphed.
 				return false;
 			}
 
 			return true;
 		}
 
-		public override void SendSuccessTo( Mobile from, Item item, HarvestResource resource )
+		public override void SendSuccessTo(Mobile from, Item item, HarvestResource resource)
 		{
-			if ( item is BaseGranite )
-				from.SendLocalizedMessage( 1044606 ); // You carefully extract some workable stone from the ore vein!
+			if (item is BaseGranite)
+				from.SendLocalizedMessage(1044606); // You carefully extract some workable stone from the ore vein!
 			else
-				base.SendSuccessTo( from, item, resource );
+				base.SendSuccessTo(from, item, resource);
 		}
 
-		public override bool CheckHarvest( Mobile from, Item tool, HarvestDefinition def, object toHarvest )
+		public override bool CheckHarvest(Mobile from, Item tool, HarvestDefinition def, object toHarvest)
 		{
-			if ( !base.CheckHarvest( from, tool, def, toHarvest ) )
+			if (!base.CheckHarvest(from, tool, def, toHarvest))
 				return false;
 
-			if ( def == m_Sand && !(from is PlayerMobile && from.Skills[SkillName.Mining].Base >= 100.0 && ((PlayerMobile)from).SandMining) )
+			if (def == m_Sand && !(from is PlayerMobile && from.Skills[SkillName.Mining].Base >= 100.0 && ((PlayerMobile)from).SandMining))
 			{
-				OnBadHarvestTarget( from, tool, toHarvest );
+				OnBadHarvestTarget(from, tool, toHarvest);
 				return false;
 			}
-			else if ( from.Mounted )
+			else if (from.Mounted)
 			{
-				from.SendLocalizedMessage( 501864 ); // You can't mine while riding.
+				from.SendLocalizedMessage(501864); // You can't mine while riding.
 				return false;
 			}
-			else if ( from.IsBodyMod && !from.Body.IsHuman && from.RaceID < 1 )
+			else if (from.IsBodyMod && !from.Body.IsHuman && from.RaceID < 1)
 			{
-				from.SendLocalizedMessage( 501865 ); // You can't mine while polymorphed.
+				from.SendLocalizedMessage(501865); // You can't mine while polymorphed.
 				return false;
 			}
 
 			return true;
 		}
 
-		public override HarvestVein MutateVein( Mobile from, Item tool, HarvestDefinition def, HarvestBank bank, object toHarvest, HarvestVein vein )
+		public override HarvestVein MutateVein(Mobile from, Item tool, HarvestDefinition def, HarvestBank bank, object toHarvest, HarvestVein vein)
 		{
-			if ( Pickaxe.IsGargoylePickaxe(tool) && def == m_OreAndStone )
+			if (Pickaxe.IsGargoylePickaxe(tool) && def == m_OreAndStone)
 			{
-				int veinIndex = Array.IndexOf( def.Veins, vein );
+				int veinIndex = Array.IndexOf(def.Veins, vein);
 
-				if ( veinIndex >= 0 && veinIndex < (def.Veins.Length - 1) )
+				if (veinIndex >= 0 && veinIndex < (def.Veins.Length - 1))
 					return def.Veins[veinIndex + 1];
 			}
-			else if ( (from.HarvestOrdinary || tool is TrainingShovel) && def == m_OreAndStone )
+			else if ((from.HarvestOrdinary || tool is TrainingShovel) && def == m_OreAndStone)
 			{
-				int veinIndex = Array.IndexOf( def.Veins, vein );
+				int veinIndex = Array.IndexOf(def.Veins, vein);
 				return def.Veins[0];
-			} 
+			}
 
-			return base.MutateVein( from, tool, def, bank, toHarvest, vein );
+			return base.MutateVein(from, tool, def, bank, toHarvest, vein);
 		}
 
 		private static int[] m_Offsets = new int[]
@@ -284,57 +284,57 @@ namespace Server.Engines.Harvest
 				 1,  1
 			};
 
-		public override void OnHarvestFinished( Mobile from, Item tool, HarvestDefinition def, HarvestVein vein, HarvestBank bank, HarvestResource resource, object harvested )
+		public override void OnHarvestFinished(Mobile from, Item tool, HarvestDefinition def, HarvestVein vein, HarvestBank bank, HarvestResource resource, object harvested)
 		{
 			base.OnHarvestFinished(from, tool, def, vein, bank, resource, harvested);
 
-			if ( Pickaxe.IsGargoylePickaxe(tool) && def == m_OreAndStone && 0.1 > Utility.RandomDouble() )
+			if (Pickaxe.IsGargoylePickaxe(tool) && def == m_OreAndStone && 0.1 > Utility.RandomDouble())
 			{
 				HarvestResource res = vein.PrimaryResource;
 
-				if ( res == resource && res.Types.Length >= 3 )
+				if (res == resource && res.Types.Length >= 3)
 				{
 					try
 					{
 						Map map = from.Map;
 
-						if ( map == null )
+						if (map == null)
 							return;
 
-						BaseCreature spawned = Activator.CreateInstance( res.Types[2], new object[]{ 25 } ) as BaseCreature;
+						BaseCreature spawned = Activator.CreateInstance(res.Types[2], new object[] { 25 }) as BaseCreature;
 
-						if ( spawned != null )
+						if (spawned != null)
 						{
-							int offset = Utility.Random( 8 ) * 2;
+							int offset = Utility.Random(8) * 2;
 
-							for ( int i = 0; i < m_Offsets.Length; i += 2 )
+							for (int i = 0; i < m_Offsets.Length; i += 2)
 							{
 								int x = from.X + m_Offsets[(offset + i) % m_Offsets.Length];
 								int y = from.Y + m_Offsets[(offset + i + 1) % m_Offsets.Length];
 
-								if ( map.CanSpawnMobile( x, y, from.Z ) )
+								if (map.CanSpawnMobile(x, y, from.Z))
 								{
-									spawned.OnBeforeSpawn( new Point3D( x, y, from.Z ), map );
-									spawned.MoveToWorld( new Point3D( x, y, from.Z ), map );
+									spawned.OnBeforeSpawn(new Point3D(x, y, from.Z), map);
+									spawned.MoveToWorld(new Point3D(x, y, from.Z), map);
 									spawned.Combatant = from;
 									return;
 								}
 								else
 								{
-									int z = map.GetAverageZ( x, y );
+									int z = map.GetAverageZ(x, y);
 
-									if ( map.CanSpawnMobile( x, y, z ) )
+									if (map.CanSpawnMobile(x, y, z))
 									{
-										spawned.OnBeforeSpawn( new Point3D( x, y, z ), map );
-										spawned.MoveToWorld( new Point3D( x, y, z ), map );
+										spawned.OnBeforeSpawn(new Point3D(x, y, z), map);
+										spawned.MoveToWorld(new Point3D(x, y, z), map);
 										spawned.Combatant = from;
 										return;
 									}
 								}
 							}
 
-							spawned.OnBeforeSpawn( from.Location, from.Map );
-							spawned.MoveToWorld( from.Location, from.Map );
+							spawned.OnBeforeSpawn(from.Location, from.Map);
+							spawned.MoveToWorld(from.Location, from.Map);
 							spawned.Combatant = from;
 						}
 
@@ -347,35 +347,35 @@ namespace Server.Engines.Harvest
 			}
 		}
 
-		public override bool BeginHarvesting( Mobile from, Item tool )
+		public override bool BeginHarvesting(Mobile from, Item tool)
 		{
-			if ( !base.BeginHarvesting( from, tool ) )
+			if (!base.BeginHarvesting(from, tool))
 				return false;
 
-			from.SendLocalizedMessage( 503033 ); // Where do you wish to dig?
+			from.SendLocalizedMessage(503033); // Where do you wish to dig?
 			return true;
 		}
 
-		public override void OnHarvestStarted( Mobile from, Item tool, HarvestDefinition def, object toHarvest )
+		public override void OnHarvestStarted(Mobile from, Item tool, HarvestDefinition def, object toHarvest)
 		{
-			base.OnHarvestStarted( from, tool, def, toHarvest );
+			base.OnHarvestStarted(from, tool, def, toHarvest);
 
-			if ( Core.ML )
+			if (Core.ML)
 				from.RevealingAction();
 		}
 
-		public override void OnBadHarvestTarget( Mobile from, Item tool, object toHarvest )
+		public override void OnBadHarvestTarget(Mobile from, Item tool, object toHarvest)
 		{
-			if ( toHarvest is LandTarget )
-				from.SendLocalizedMessage( 501862 ); // You can't mine there.
+			if (toHarvest is LandTarget)
+				from.SendLocalizedMessage(501862); // You can't mine there.
 			else
-				from.SendLocalizedMessage( 501863 ); // You can't mine that.
+				from.SendLocalizedMessage(501863); // You can't mine that.
 		}
 
 		#region Tile lists
 		private static int[] m_MountainAndCaveTiles = new int[]
 			{
-				63, 64, 65, 66, 127, 128, 129, 132, 
+				63, 64, 65, 66, 127, 128, 129, 132,
 				220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
 				230, 231, 236, 237, 238, 239, 240, 241, 242, 243,
 				244, 245, 246, 247, 252, 253, 254, 255, 256, 257,
@@ -413,16 +413,16 @@ namespace Server.Engines.Harvest
 
 				// Dirt & Mountain
                 16223, 16224, 16225, 16226, 16227, 16228, 16229, 16230, 16231, 16232, 16233, 16234, 16235, 16236, 16237, 16238, 16239, 16240, 16241, 16242, 16243, 16244,
-                16320, 16321, 16322, 16323, 16324, 16325, 16326, 16327, 16328, 16329, 16330, 16331,
+				16320, 16321, 16322, 16323, 16324, 16325, 16326, 16327, 16328, 16329, 16330, 16331,
 
 				0x453B, 0x453C, 0x453D, 0x453E, 0x453F, 0x4540, 0x4541,
-				0x4542, 0x4543, 0x4544,	0x4545, 0x4546, 0x4547, 0x4548,
-				0x4549, 0x454A, 0x454B, 0x454C, 0x454D, 0x454E,	0x454F,
+				0x4542, 0x4543, 0x4544, 0x4545, 0x4546, 0x4547, 0x4548,
+				0x4549, 0x454A, 0x454B, 0x454C, 0x454D, 0x454E, 0x454F,
 
-				0x6216, 0x6217, 0x6246, 0x6247, 0x6248, 0x6249, 0x624A, 
-				0x624B, 0x624C, 0x624D, 0x627C, 0x627D, 0x627E, 0x627F, 
-				0x6280, 0x6281, 0x6282, 0x6283, 0x62B3, 0x62BD, 0x62E9, 
-				0x62F3, 0x631F, 0x6329, 0x6355, 0x635F, 0x75BF, 0x75C0, 
+				0x6216, 0x6217, 0x6246, 0x6247, 0x6248, 0x6249, 0x624A,
+				0x624B, 0x624C, 0x624D, 0x627C, 0x627D, 0x627E, 0x627F,
+				0x6280, 0x6281, 0x6282, 0x6283, 0x62B3, 0x62BD, 0x62E9,
+				0x62F3, 0x631F, 0x6329, 0x6355, 0x635F, 0x75BF, 0x75C0,
 				0x75C1, 0x75C2, 0x75C3, 0x75C4
 			};
 
