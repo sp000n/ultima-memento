@@ -105,7 +105,7 @@ namespace Server.SkillHandlers
 		{
 			private bool m_SetSkillTime = true;
 
-			public InternalTarget() : base(2, false, TargetFlags.None)
+			public InternalTarget() : base(3, false, TargetFlags.None)
 			{
 			}
 
@@ -196,7 +196,7 @@ namespace Server.SkillHandlers
 								from.LocalOverheadMessage(MessageType.Emote, 0x59, 1010597); // You start to tame the creature.
 								from.NonlocalOverheadMessage(MessageType.Emote, 0x59, 1010598); // *begins taming a creature.*
 
-								new InternalTimer(from, creature, Utility.Random(3, 2)).Start();
+								new InternalTimer(from, creature, Utility.Random(2, 3)).Start();
 
 								m_SetSkillTime = false;
 							}
