@@ -143,6 +143,18 @@ namespace Server
 		// 003 - PLAYER OPTIONS ///////////////////////////////////////////////////////////////////////
 		///////////////////////////////////////////////////////////////////////////////////////////////
 
+		// If true, a NewCharacterTemplateTool will spawn in each, new character's backpack.
+		public static bool S_AddNewCharacterTemplateTool = true;
+
+		// The NewCharacterTemplateTool allows players to choose their starting template of a number of skills up to the
+		// number set by the first variable to be set to the skill level of the second variable. Maximum values are 9 an 80,
+		// respectively.
+
+		public static int S_MaxNewCharSkills = 6;
+		public static double S_NewCharTemplateSkillLevel = 80.0;
+
+
+
 		// If true, a player character cannot use macros to improve their skills quickly.
 
 		public static bool S_NoMacroing = false;
@@ -197,8 +209,8 @@ namespace Server
 		// (assuming a default base cost of 2,000 gold). If you set the second setting to false, then each time you join a guild,
 		// it will be the flat fee every time. The minimum fee to join a guild is 200 gold.
 
-		public static int S_GuildJoinFee = 5000;
-		public static bool S_GuildIncrease = false;
+		public static int S_GuildJoinFee = 1000;
+		public static bool S_GuildIncrease = true;
 
 		// This number is the maximum value a player character resistance can be, and it must be between 40 and 90.
 		// The system default is 70. If you set this to 60, then a player can only achieve a maximum of 60 in each of the
@@ -411,7 +423,7 @@ namespace Server
 
 		// If false, only the player (or any character on their account) who acquired them can use them.
 
-		public static bool S_RecipesForAnyone = false;
+		public static bool S_RecipesForAnyone = true;
 
 		// If true, targeting a node to harvest will repeat.
 		public static bool S_AutoRepeatHarvesting = true;
