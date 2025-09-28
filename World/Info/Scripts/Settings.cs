@@ -516,6 +516,8 @@ namespace Server
 		///////////////////////////////////////////////////////////////////////////////////////////////
 		// 008 - MERCHANTS ////////////////////////////////////////////////////////////////////////////
 		///////////////////////////////////////////////////////////////////////////////////////////////
+		// THESE OPTIONS TO SIMULATE AN ECONOMY ARE HOT GARBAGE - THE WORST PART OF THE SHARD, BY FAR.
+		// THE CURRENT SELECTIONS DISABLE THE 'FEATURES' HERE AS BEST AS ONE CAN.
 
 		// The options in this section are meant to help simulate an ecomony in the world where vendors sell and/or buy some things but not others.
 		// this changes on a schedule and then randomizes what they buy/sell each time the schedule triggers. Some examples of this configuration is
@@ -525,7 +527,7 @@ namespace Server
 
 		// If true (default false) then vendors will sell anything they normally stock. Some items have a default rarity % that this setting does not affect.
 
-		public static bool S_SellAll = false;
+		public static bool S_SellAll = true;
 
 		// If true (default false) then vendors will buy anything they normally stock. Some items have a default rarity % that this setting does not affect.
 
