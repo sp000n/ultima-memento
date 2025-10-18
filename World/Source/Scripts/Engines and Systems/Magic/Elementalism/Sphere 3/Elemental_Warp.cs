@@ -23,12 +23,11 @@ namespace Server.Spells.Elementalism
 
 		public override bool CheckCast()
 		{
-			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+			if (Server.Misc.WeightOverloading.IsOverloaded(Caster))
 			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
-				return false;
+				Caster.SendMessage("Check that backpack, fatty.");
+				//return false;
 			}
-
 			return SpellHelper.CheckTravel( Caster, TravelCheckType.TeleportFrom );
 		}
 
@@ -44,11 +43,12 @@ namespace Server.Spells.Elementalism
 
 			SpellHelper.GetSurfaceTop( ref p );
 
-			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
-			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
-			}
-			else if ( !SpellHelper.CheckTravel( Caster, TravelCheckType.TeleportFrom ) )
+//			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+//			{
+//				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
+//			}
+//			else
+			if ( !SpellHelper.CheckTravel( Caster, TravelCheckType.TeleportFrom ) )
 			{
 			}
 			else if ( !SpellHelper.CheckTravel( Caster, map, new Point3D( p ), TravelCheckType.TeleportTo ) )

@@ -29,11 +29,12 @@ namespace Server.Spells.Elementalism
 
 			bool CanCast = false;
 
-			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
-			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
-			}
-			else if ( Caster.Region.IsPartOf( typeof( PublicRegion ) ) )
+//			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+//			{
+//				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
+//			}
+//			else
+			if ( Caster.Region.IsPartOf( typeof( PublicRegion ) ) )
 			{
 				Caster.SendMessage( "You cannot cast this here." ); 
 			}

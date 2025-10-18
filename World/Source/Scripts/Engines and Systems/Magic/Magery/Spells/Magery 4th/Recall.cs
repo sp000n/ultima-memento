@@ -56,10 +56,10 @@ namespace Server.Spells.Fourth
 
 		public override bool CheckCast()
 		{
-			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+			if (Server.Misc.WeightOverloading.IsOverloaded(Caster))
 			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
-				return false;
+				Caster.SendMessage("Check that backpack, fatty.");
+				//return false;
 			}
 
 			return SpellHelper.CheckTravel( Caster, TravelCheckType.RecallFrom );
@@ -85,34 +85,35 @@ namespace Server.Spells.Fourth
 			else if ( !SpellHelper.CheckTravel( Caster, map, loc, TravelCheckType.RecallTo ) )
 			{
 			}
-			else if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+			//			else if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+			//			{
+			//				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
+			//			}
+			//			else 
+			if (!map.CanSpawnMobile(loc.X, loc.Y, loc.Z))
 			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
+				Caster.SendLocalizedMessage(501942); // That location is blocked.
 			}
-			else if ( !map.CanSpawnMobile( loc.X, loc.Y, loc.Z ) )
+			else if ((checkMulti && SpellHelper.CheckMulti(loc, map)))
 			{
-				Caster.SendLocalizedMessage( 501942 ); // That location is blocked.
+				Caster.SendLocalizedMessage(501942); // That location is blocked.
 			}
-			else if ( (checkMulti && SpellHelper.CheckMulti( loc, map )) )
+			else if (m_Book != null && m_Book.CurCharges <= 0)
 			{
-				Caster.SendLocalizedMessage( 501942 ); // That location is blocked.
+				Caster.SendLocalizedMessage(502412); // There are no charges left on that item.
 			}
-			else if ( m_Book != null && m_Book.CurCharges <= 0 )
+			else if (CheckSequence())
 			{
-				Caster.SendLocalizedMessage( 502412 ); // There are no charges left on that item.
-			}
-			else if ( CheckSequence() )
-			{
-				BaseCreature.TeleportPets( Caster, loc, map, false );
+				BaseCreature.TeleportPets(Caster, loc, map, false);
 
-				if ( m_Book != null )
+				if (m_Book != null)
 					--m_Book.CurCharges;
 
-				Caster.PlaySound( 0x1FC );
-				Effects.SendLocationParticles( EffectItem.Create( Caster.Location, Caster.Map, EffectItem.DefaultDuration ), 0x376A, 9, 32, Server.Misc.PlayerSettings.GetMySpellHue( true, Caster, 0 ), 0, 5024, 0 );
-				Caster.MoveToWorld( loc, map );
-				Caster.PlaySound( 0x1FC );
-				Effects.SendLocationParticles( EffectItem.Create( Caster.Location, Caster.Map, EffectItem.DefaultDuration ), 0x376A, 9, 32, Server.Misc.PlayerSettings.GetMySpellHue( true, Caster, 0 ), 0, 5024, 0 );
+				Caster.PlaySound(0x1FC);
+				Effects.SendLocationParticles(EffectItem.Create(Caster.Location, Caster.Map, EffectItem.DefaultDuration), 0x376A, 9, 32, Server.Misc.PlayerSettings.GetMySpellHue(true, Caster, 0), 0, 5024, 0);
+				Caster.MoveToWorld(loc, map);
+				Caster.PlaySound(0x1FC);
+				Effects.SendLocationParticles(EffectItem.Create(Caster.Location, Caster.Map, EffectItem.DefaultDuration), 0x376A, 9, 32, Server.Misc.PlayerSettings.GetMySpellHue(true, Caster, 0), 0, 5024, 0);
 			}
 
 			FinishSequence();

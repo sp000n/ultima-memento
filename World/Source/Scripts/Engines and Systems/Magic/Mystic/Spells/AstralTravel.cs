@@ -57,10 +57,10 @@ namespace Server.Spells.Mystic
 
 		public override bool CheckCast()
 		{
-			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+			if (Server.Misc.WeightOverloading.IsOverloaded(Caster))
 			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
-				return false;
+				Caster.SendMessage("Check that backpack, fatty.");
+				//return false;
 			}
 
 			return SpellHelper.CheckTravel( Caster, TravelCheckType.RecallFrom );
@@ -86,11 +86,12 @@ namespace Server.Spells.Mystic
 			else if ( !SpellHelper.CheckTravel( Caster, map, loc, TravelCheckType.RecallTo ) )
 			{
 			}
-			else if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
-			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
-			}
-			else if ( !map.CanSpawnMobile( loc.X, loc.Y, loc.Z ) )
+//			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+//			{
+//				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
+//			}
+//			else
+			if ( !map.CanSpawnMobile( loc.X, loc.Y, loc.Z ) )
 			{
 				Caster.SendLocalizedMessage( 501942 ); // That location is blocked.
 			}

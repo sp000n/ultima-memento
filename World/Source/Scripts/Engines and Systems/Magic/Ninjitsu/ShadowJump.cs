@@ -60,11 +60,12 @@ namespace Server.Spells.Ninjitsu
 			{
 				Caster.SendLocalizedMessage( 1063087 ); // You must be in stealth mode to use this ability.
 			}
-			else if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
-			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
-			}
-			else if ( !SpellHelper.CheckTravel( Caster, TravelCheckType.TeleportFrom ) || !SpellHelper.CheckTravel( Caster, map, new Point3D( p ), TravelCheckType.TeleportTo ))
+//			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+//			{
+//				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
+//			}
+//			else
+			if ( !SpellHelper.CheckTravel( Caster, TravelCheckType.TeleportFrom ) || !SpellHelper.CheckTravel( Caster, map, new Point3D( p ), TravelCheckType.TeleportTo ))
 			{
 			}
 			else if ( map == null || !map.CanSpawnMobile( p.X, p.Y, p.Z ) )

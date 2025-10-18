@@ -45,10 +45,10 @@ namespace Server.Spells.Herbalist
 				Caster.PrivateOverheadMessage(MessageType.Regular, 0x14C, false, "You lack the understanding to use this mixture.", Caster.NetState);
 				return false;
 			}
-			else if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+			if (Server.Misc.WeightOverloading.IsOverloaded(Caster))
 			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
-				return false;
+				Caster.SendMessage("Check that backpack, fatty.");
+				//return false;
 			}
 
 			return SpellHelper.CheckTravel( Caster, TravelCheckType.RecallFrom );
@@ -56,46 +56,47 @@ namespace Server.Spells.Herbalist
 
 		public void Effect( Point3D loc, Map map, bool checkMulti )
 		{
-			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+//			if ( Server.Misc.WeightOverloading.IsOverloaded( Caster ) )
+//			{
+//				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
+//			}
+//			else
+			if (Worlds.AllowEscape(Caster, Caster.Map, Caster.Location, Caster.X, Caster.Y) == false)
 			{
-				Caster.SendLocalizedMessage( 502359, "", 0x22 ); // Thou art too encumbered to move.
+				Caster.SendMessage("That potion does not seem to work in this place.");
 			}
-			else if ( Worlds.AllowEscape( Caster, Caster.Map, Caster.Location, Caster.X, Caster.Y ) == false )
+			else if (Worlds.RegionAllowedRecall(Caster.Map, Caster.Location, Caster.X, Caster.Y) == false)
 			{
-				Caster.SendMessage( "That potion does not seem to work in this place." );
+				Caster.SendMessage("That potion does not seem to work in this place.");
 			}
-			else if ( Worlds.RegionAllowedRecall( Caster.Map, Caster.Location, Caster.X, Caster.Y ) == false )
+			else if (Worlds.RegionAllowedTeleport(map, loc, loc.X, loc.Y) == false)
 			{
-				Caster.SendMessage( "That potion does not seem to work in this place." );
+				Caster.SendMessage("The destination seems magically unreachable.");
 			}
-			else if ( Worlds.RegionAllowedTeleport( map, loc, loc.X, loc.Y ) == false )
+			else if (!map.CanSpawnMobile(loc.X, loc.Y, loc.Z))
 			{
-				Caster.SendMessage( "The destination seems magically unreachable." );
+				Caster.SendLocalizedMessage(501942); // That location is blocked.
 			}
-			else if ( !map.CanSpawnMobile( loc.X, loc.Y, loc.Z ) )
+			else if ((checkMulti && SpellHelper.CheckMulti(loc, map)))
 			{
-				Caster.SendLocalizedMessage( 501942 ); // That location is blocked.
+				Caster.SendLocalizedMessage(501942); // That location is blocked.
 			}
-			else if ( (checkMulti && SpellHelper.CheckMulti( loc, map )) )
+			else if (m_Book != null && m_Book.CurCharges <= 0)
 			{
-				Caster.SendLocalizedMessage( 501942 ); // That location is blocked.
+				Caster.SendLocalizedMessage(502412); // There are no charges left on that item.
 			}
-			else if ( m_Book != null && m_Book.CurCharges <= 0 )
+			else if (CheckSequence())
 			{
-				Caster.SendLocalizedMessage( 502412 ); // There are no charges left on that item.
-			}
-			else if ( CheckSequence() )
-			{
-				BaseCreature.TeleportPets( Caster, loc, map, false );
-				if ( m_Book != null )
+				BaseCreature.TeleportPets(Caster, loc, map, false);
+				if (m_Book != null)
 					--m_Book.CurCharges;
 
-				Caster.PlaySound( 0x16 );
-				Effects.SendLocationParticles( Caster, 0x54F5, 9, 10, 5025 );
+				Caster.PlaySound(0x16);
+				Effects.SendLocationParticles(Caster, 0x54F5, 9, 10, 5025);
 				Caster.Map = map;
 				Caster.Location = loc;
-				Caster.PlaySound( 0x16 );
-				Effects.SendLocationParticles( Caster, 0x54F5, 9, 10, 5025 );
+				Caster.PlaySound(0x16);
+				Effects.SendLocationParticles(Caster, 0x54F5, 9, 10, 5025);
 			}
 
 			FinishSequence();
