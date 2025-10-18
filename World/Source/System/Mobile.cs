@@ -7706,7 +7706,7 @@ namespace Server
 				if( message )
 					SendLocalizedMessage( 1001017 ); // You can not perform beneficial acts on your target.
 
-				return false;
+				return true;
 				//}
 			}
 
