@@ -1,8 +1,3 @@
-// TODOs
-// - Add configuration variables for World\Info\Scripts\Settings.cs (how many skills to change and to what degree)
-// - Insert into new character backpack.
-// - Self-delete if not in starting area with shard greeter (gypsy woman).
-
 
 using Server.Gumps;
 using Server.Network;
@@ -40,8 +35,8 @@ namespace Server.Items
             }
 
             // Send the GUMP to the player
-            from.CloseGump(typeof(SkillSelectionGump));
-            from.SendGump(new SkillSelectionGump(from, this));
+            from.CloseGump(typeof(NewCharacterTemplateToolGump));
+            from.SendGump(new NewCharacterTemplateToolGump(from, this));
         }
 
         public override void Serialize(GenericWriter writer)
@@ -57,7 +52,7 @@ namespace Server.Items
         }
     }
 
-    public class SkillSelectionGump : Gump
+    public class NewCharacterTemplateToolGump : Gump
     {
         private Mobile m_From;
         private NewCharacterTemplateTool m_Item;
@@ -80,11 +75,11 @@ namespace Server.Items
             SkillName.Throwing
         };
 
-        public SkillSelectionGump(Mobile from, NewCharacterTemplateTool item) : this(from, item, new int[0])
+        public NewCharacterTemplateToolGump(Mobile from, NewCharacterTemplateTool item) : this(from, item, new int[0])
         {
         }
 
-        public SkillSelectionGump(Mobile from, NewCharacterTemplateTool item, int[] selectedSkills) : base(50, 50)
+        public NewCharacterTemplateToolGump(Mobile from, NewCharacterTemplateTool item, int[] selectedSkills) : base(50, 50)
         {
             m_From = from;
             m_Item = item;
@@ -176,7 +171,7 @@ namespace Server.Items
                 if (m_SelectedSkills.Length > MaxNewCharSkills)
                 {
                     m_From.SendMessage(string.Format("You may select up to {0} skills.", MaxNewCharSkills));
-                    m_From.SendGump(new SkillSelectionGump(m_From, m_Item, m_SelectedSkills)); // Reopen GUMP
+                    m_From.SendGump(new NewCharacterTemplateToolGump(m_From, m_Item, m_SelectedSkills)); // Reopen GUMP
                     return;
                 }
 
@@ -196,7 +191,7 @@ namespace Server.Items
 
                 m_From.SendMessage(string.Format("Your selected skills have been set to {0}, and all others reset to 0!", NewCharTemplateSkillLevel));
                 m_From.PublicOverheadMessage(MessageType.Regular, 1153, false, "I have made many wise decisions thus far!");
-                m_From.CloseGump(typeof(SkillSelectionGump)); // Close GUMP
+                m_From.CloseGump(typeof(NewCharacterTemplateToolGump)); // Close GUMP
             }
             else if (buttonID >= 100 && buttonID < 200) // Select skill
             {
@@ -207,12 +202,12 @@ namespace Server.Items
                     int[] newSelected = new int[m_SelectedSkills.Length + 1];
                     Array.Copy(m_SelectedSkills, newSelected, m_SelectedSkills.Length);
                     newSelected[m_SelectedSkills.Length] = skillIndex;
-                    m_From.SendGump(new SkillSelectionGump(m_From, m_Item, newSelected));
+                    m_From.SendGump(new NewCharacterTemplateToolGump(m_From, m_Item, newSelected));
                 }
                 else
                 {
                     m_From.SendMessage(string.Format("You can only select up to {0} skills.", MaxNewCharSkills));
-                    m_From.SendGump(new SkillSelectionGump(m_From, m_Item, m_SelectedSkills));
+                    m_From.SendGump(new NewCharacterTemplateToolGump(m_From, m_Item, m_SelectedSkills));
                 }
             }
             else if (buttonID >= 200 && buttonID < 300) // Remove skill
@@ -228,16 +223,16 @@ namespace Server.Items
                         if (m_SelectedSkills[i] != skillIndex)
                             newSelected[newIndex++] = m_SelectedSkills[i];
                     }
-                    m_From.SendGump(new SkillSelectionGump(m_From, m_Item, newSelected));
+                    m_From.SendGump(new NewCharacterTemplateToolGump(m_From, m_Item, newSelected));
                 }
                 else
                 {
-                    m_From.SendGump(new SkillSelectionGump(m_From, m_Item, m_SelectedSkills));
+                    m_From.SendGump(new NewCharacterTemplateToolGump(m_From, m_Item, m_SelectedSkills));
                 }
             }
             else // Cancel or invalid button, close GUMP
             {
-                m_From.CloseGump(typeof(SkillSelectionGump));
+                m_From.CloseGump(typeof(NewCharacterTemplateToolGump));
             }
         }
     }
