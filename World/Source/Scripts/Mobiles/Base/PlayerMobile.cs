@@ -3822,14 +3822,14 @@ namespace Server.Mobiles
 		{
 			if (m_ShortTermElapse < this.GameTime)
 			{
-				m_ShortTermElapse += TimeSpan.FromHours(8);
+				m_ShortTermElapse += TimeSpan.FromHours(.5);
 				if (ShortTermMurders > 0)
 					--ShortTermMurders;
 			}
 
 			if (m_LongTermElapse < this.GameTime)
 			{
-				m_LongTermElapse += TimeSpan.FromHours(40);
+				m_LongTermElapse += TimeSpan.FromHours(1);
 				if (Kills > 0)
 					--Kills;
 			}
@@ -3837,8 +3837,8 @@ namespace Server.Mobiles
 
 		public void ResetKillTime()
 		{
-			m_ShortTermElapse = this.GameTime + TimeSpan.FromHours(8);
-			m_LongTermElapse = this.GameTime + TimeSpan.FromHours(40);
+			m_ShortTermElapse = this.GameTime + TimeSpan.FromHours(.5);
+			m_LongTermElapse = this.GameTime + TimeSpan.FromHours(1);
 		}
 
 		[CommandProperty(AccessLevel.GameMaster)]
