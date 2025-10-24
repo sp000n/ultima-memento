@@ -68,8 +68,8 @@ namespace Server.Items
 		{
 			m_CleanupTimer = Timer.DelayCall(TimeSpan.Zero, TimeSpan.FromHours(1), () =>
 			{
-				Console.WriteLine("[Champion System]: Cleaning up expired skulls");
-				var expirationTimestamp = DateTime.UtcNow.AddDays(0 - MAX_DAYS_AGE);
+				Console.WriteLine("[Champion System]: Def not cleaning up expired skulls");
+/*				var expirationTimestamp = DateTime.UtcNow.AddDays(0 - MAX_DAYS_AGE);
 				foreach (var skull in WorldUtilities.ForEachItem<ChampionSkull>(item => !item.Deleted))
 				{
 					if (skull.m_Created < expirationTimestamp)
@@ -77,7 +77,7 @@ namespace Server.Items
 					else
 						skull.InvalidateProperties();
 				}
-			});
+*/			});
 		}
 
 		public override void Deserialize(GenericReader reader)
