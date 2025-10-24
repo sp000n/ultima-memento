@@ -681,7 +681,7 @@ namespace Server
 			if ( item != null )
 				price = AddUpBenefits( item, price, false, resale );
 
-			if ( info.iPrice >= 5000 && item != null && item.ArtifactLevel > 0 && resale )
+			if ( info.iPrice >= 5000 && item != null && item.ArtifactLevel > (int)ArtifactLevel.None && resale )
 				price = (int)(price * 3);
 			else if ( resale && item != null && item is BaseClothing )
 				price = (int)(price * 15);
@@ -1520,9 +1520,9 @@ namespace Server
 			new ItemSalesInfo( typeof(	GreaterFrostbitePotion	),	60	,	15	,	101	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
 			new ItemSalesInfo( typeof(	GreaterHealPotion	),	60	,	15	,	101	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
 			new ItemSalesInfo( typeof(	GreaterStrengthPotion	),	60	,	15	,	101	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
-			new ItemSalesInfo( typeof(	GreaterManaPotion	),	80	,	15	,	101	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
+			new ItemSalesInfo( typeof(	GreaterManaPotion	),	120	,	15	,	101	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
 			new ItemSalesInfo( typeof(	LesserInvisibilityPotion	),	120	,	15	,	0	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
-			new ItemSalesInfo( typeof(	LesserManaPotion	),	120	,	15	,	0	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
+			new ItemSalesInfo( typeof(	LesserManaPotion	),	80	,	15	,	0	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
 			new ItemSalesInfo( typeof(	LesserRejuvenatePotion	),	120	,	15	,	0	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
 			new ItemSalesInfo( typeof(	InvisibilityPotion	),	180	,	15	,	101	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
 			new ItemSalesInfo( typeof(	ManaPotion	),	180	,	15	,	101	,	false	,	false	,	World.None	,	Category.Potion	,	Material.None	,	Market.Alchemy	),
@@ -1929,6 +1929,7 @@ namespace Server
 			new ItemSalesInfo( typeof(	OrnateAxe	),	55	,	15	,	0	,	false	,	false	,	World.None	,	Category.Weapon	,	Material.Metal	,	Market.Smith	),
 			new ItemSalesInfo( typeof(	BarbarianBoots	),	15	,	5	,	0	,	false	,	false	,	World.None	,	Category.None	,	Material.Cloth	,	Market.Shoes	),
 			new ItemSalesInfo( typeof(	VikingSword	),	55	,	15	,	0	,	false	,	false	,	World.None	,	Category.Weapon	,	Material.Metal	,	Market.Smith	),
+			new ItemSalesInfo( typeof(	RoyalSword	),	55	,	15	,	0	,	false	,	false	,	World.None	,	Category.Weapon	,	Material.Metal	,	Market.Smith	),
 			new ItemSalesInfo( typeof(	Bardiche	),	60	,	15	,	0	,	false	,	false	,	World.None	,	Category.Weapon	,	Material.Metal	,	Market.Smith	),
 			new ItemSalesInfo( typeof(	ArmysPaeonScroll	),	12	,	5	,	0	,	false	,	false	,	World.None	,	Category.Scroll	,	Material.None	,	Market.Bard	),
 			new ItemSalesInfo( typeof(	MagesBalladScroll	),	12	,	5	,	0	,	false	,	false	,	World.None	,	Category.Scroll	,	Material.None	,	Market.Bard	),
@@ -1959,7 +1960,7 @@ namespace Server
 			new ItemSalesInfo( typeof(	Bedroll	),	5	,	15	,	0	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Provisions	),
 			new ItemSalesInfo( typeof(	apiBeeHiveDeed	),	2000	,	10	,	0	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Wax	),
 			new ItemSalesInfo( typeof(	BeekeeperCrate	),	400	,	5	,	75	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Wax	),
-			new ItemSalesInfo( typeof(	Beeswax	),	1000	,	15	,	0	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Wax	),
+			new ItemSalesInfo( typeof(	Beeswax	),	200	,	15	,	0	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Wax	), // 200 ??
 			new ItemSalesInfo( typeof(	BeggarVest	),	12	,	15	,	0	,	false	,	false	,	World.None	,	Category.None	,	Material.Cloth	,	Market.Tailor	),
 			new ItemSalesInfo( typeof(	BeginnerBook	),	5	,	15	,	0	,	false	,	false	,	World.None	,	Category.Book	,	Material.None	,	Market.Sage	),
 			new ItemSalesInfo( typeof(	Belt	),	10	,	15	,	0	,	false	,	false	,	World.None	,	Category.None	,	Material.Cloth	,	Market.Tailor	),
@@ -2202,6 +2203,7 @@ namespace Server
 			new ItemSalesInfo( typeof(	ClothNinjaHood	),	33	,	15	,	0	,	false	,	false	,	World.Orient	,	Category.None	,	Material.Cloth	,	Market.Monk	),
 			new ItemSalesInfo( typeof(	ClothNinjaJacket	),	24	,	0	,	0	,	false	,	false	,	World.Orient	,	Category.None	,	Material.Cloth	,	Market.Monk	),
 			new ItemSalesInfo( typeof(	Club	),	16	,	15	,	0	,	false	,	false	,	World.None	,	Category.Weapon	,	Material.Wood	,	Market.Carpenter	),
+			new ItemSalesInfo( typeof(	CommodityDeed	),	1000	,	20	,	0	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Banker	),
 			new ItemSalesInfo( typeof(	DDRelicCoins	),	1	,	0	,	200	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Banker	),
 			new ItemSalesInfo( typeof(	ColorCandleLong	),	180	,	1	,	95	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Tinker	),
 			new ItemSalesInfo( typeof(	ColorCandleShort	),	170	,	1	,	95	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Tinker	),
@@ -3862,6 +3864,7 @@ namespace Server
 			new ItemSalesInfo( typeof(	WarCleaver	),	25	,	15	,	0	,	false	,	false	,	World.None	,	Category.Weapon	,	Material.Metal	,	Market.Smith	),
 			new ItemSalesInfo( typeof(	WarHammer	),	25	,	15	,	0	,	false	,	false	,	World.None	,	Category.Weapon	,	Material.Metal	,	Market.Smith	),
 			new ItemSalesInfo( typeof(	Warhorse	),	10000	,	10	,	80	,	false	,	false	,	World.None	,	Category.None	,	Material.None	,	Market.Paladin	),
+			new ItemSalesInfo( typeof(	WarFork	),	31	,	15	,	0	,	false	,	false	,	World.None	,	Category.Weapon	,	Material.Metal	,	Market.Smith	),
 			new ItemSalesInfo( typeof(	WarMace	),	31	,	15	,	0	,	false	,	false	,	World.None	,	Category.Weapon	,	Material.Metal	,	Market.Smith	),
 			new ItemSalesInfo( typeof(	Wasabi	),	2	,	15	,	0	,	false	,	false	,	World.Orient	,	Category.None	,	Material.None	,	Market.Monk	),
 			new ItemSalesInfo( typeof(	WasabiClumps	),	34	,	0	,	0	,	false	,	false	,	World.Orient	,	Category.None	,	Material.None	,	Market.Monk	),

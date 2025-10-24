@@ -6,7 +6,7 @@ namespace Server.Misc
     {
 		public static string Version()
 		{
-			return "Version: 1.3.0";
+			return "Version: 2.0.0";
 		}
 
 		public static string Versions()
@@ -14,6 +14,88 @@ namespace Server.Misc
 			const string SEPARATOR_LINE = "<br>---------------------------------------------------------------------------------<br><br>";
 			var builder = new StringBuilder();
 			builder.Append(Version() + "<br>");
+
+			builder.Append("Changes<br>");
+			builder.Append("- Achievements - Permadeath characters now have their own [feats history<br>");
+			builder.Append("- Commands - Add [ReleaseSummons command to release all summons that are controlled by the player<br>");
+			builder.Append("- Commands - Add [Organize command to recursively sort items into separate bags<br>");
+			builder.Append("- Commands - Add [AutoLoot command to execute automatic looting on-demand<br>");
+			builder.Append("- Commands - [Loot no longer picks up Jewelry or decorative gems<br>");
+			builder.Append("- Commands - Add [OrderBy-XX commands to move items into a gridlike pattern<br>");
+			builder.Append("           - XX is one of the following: Graphic, Hue, Name, Size, Slayer, Weight<br>");
+			builder.Append("           - Optional arguments can be provided to control the spacing between items<br>");
+			builder.Append("             Example: [OrderBy-Name 20 20<br>");
+			builder.Append("- Combat - OmniAI now uses Harm more intelligently<br>");
+			builder.Append("- Craft - Jewelry can now be exceptionally crafted<br>");
+			builder.Append("- Craft - Bulk crafting now dictates Successes rather than Attempts<br>");
+			builder.Append("- Craft - Crafted Runebooks now have much more charge capacity<br>");
+			builder.Append("- Craft - Harpoon rope can now be crafted in a batch<br>");
+			builder.Append("- Craft - Librarian Set now requires 3 leather and 2 blank scrolls<br>");
+			builder.Append("- Gather - Removed several unreachable 'Glistening Ore Vein'<br>");
+			builder.Append("- Gather - Lumberjacking animation reduced to 0.5s, down from 1.6s<br>");
+			builder.Append("- Gump - Changed icon and added tooltip indicating certain spells are not craftable<br>");
+			builder.Append("- Gump - Risky refactor to Help gump plumbing<br>");
+			builder.Append("- Gump - Adjusted Toolbars page on Help gump to narrow to relevant toolbars<br>");
+			builder.Append("- Gump - Add [Achievements button to Help gump<br>");
+			builder.Append("- Gump - Risky refactor to Starter Gypsy gump plumbing<br>");
+			builder.Append("- Gump - Make Points visible on Shoppes<br>");
+			builder.Append("- Gump - Add Settings for [VendorGold and [SuppressTooltips to Help gump<br>");
+			builder.Append("- Gump - Elemental spell images are now clickable (removed red ribbon)<br>");
+			builder.Append("- Item - Pearl gemstone bonus no longer provides +1 FC, +1 FCR, and +2 all stats<br>");
+			builder.Append("- Item - Mallet Stake single and double click actions have been swapped<br>");
+			builder.Append("- Item - The resource of an Artefact may now transmuted up to one time<br>");
+			builder.Append("- Item - Dough now weighs 0.25, down from 1.0<br>");
+			builder.Append("- Item - Beeswax now costs 200, down from 1000<br>");
+			builder.Append("- Misc - Double damage from Puzzle chest failures<br>");
+			builder.Append("- Misc - Add Remove Trap checks against Puzzle chest failures<br>");
+			builder.Append("- Misc - Risky refactor to Player skill caps<br>");
+			builder.Append("- Misc - Self-res delay reduced to 10 seconds, down from 30 seconds<br>");
+			builder.Append("- Misc - The tillerman now babbles some dull stories<br>");
+			builder.Append("- Misc - Monster races can now be a Jester<br>");
+			builder.Append("- Misc - Hit Point Increase attribute is now uncapped, up from 25<br>");
+			builder.Append("       - Note: Max Health from stats + equipment is still 325<br>");
+			builder.Append("- Pets - The subdue mechanic is now only required at the start of taming<br>");
+			builder.Append("- Races - Flat Luck bonus has been reduced from +600 to +100. Max is now 600, down from 1100<br>");
+			builder.Append("- Skill - Alternative Seafaring tasks can now provide gains up to 125 skill, up from 50<br>");
+			builder.Append("- Skill - Provocation is now 1.5x more likely to gain<br>");
+			builder.Append("- Skill - Provocation failure cooldown is now 3s, down from 5s<br>");
+			builder.Append("- Skill - Minimum Provocation skill required for attempts is slightly lower<br>");
+			builder.Append("- Skill - Stealing can now be used directly on pedestals (alternate to double clicking)<br>");
+			builder.Append("- Skill - Poison damage ticks vs untamed mobs can now grant poisoning skill<br>");
+			builder.Append("- Skill - Drinking poison potions can now grant poisoning skill<br>");
+			builder.Append("- Skill - Poisoning skill level required to throw poison potions has been reduced<br>");
+			builder.Append("- Skill - Poisoning skill now reduces the chance of consuming poison charges for weapon abilities<br>");
+			builder.Append("- Setting - Change Arty Look (hue/graphic) is now enabled by default<br>");
+			builder.Append("- Setting - Added 'Single Attempt ID' player setting<br>");
+			builder.Append("- Setting - Added 'Colorless Fabric Breakdown' player setting<br>");
+			builder.Append("- Temptation - Add 'Help' button to Temptations gump<br>");
+			builder.Append("- Temptation - Now automatically displayed after selecting your gypsy card<br>");
+
+			builder.Append("<br>");
+			builder.Append("Fixes<br>");
+			builder.Append("- Achievements - Fix issue where points were being saved per character instead of per account<br>");
+			builder.Append("- Commands - Fix Achievement command and aliases -- [feats / [achievement / [achievements<br>");
+			builder.Append("- Item - Pants and Leg Armor can now both give resistances<br>");
+			builder.Append("- Item - Bag of holding message now shows seconds when < 1 minute remains<br>");
+			builder.Append("- Misc - Prevent access to moat in Caverns of Poseidon<br>");
+			builder.Append("- Misc - Add exit teleporter to Tower of Brass level<br>");
+			builder.Append("- Misc - Luck now properly increases rare item drop rates<br>");
+			builder.Append("- Misc - Remove redundant message when tasting poisoned food<br>");
+			builder.Append("- Misc - Swap price of Lesser and Greater mana potions<br>");
+			builder.Append("- Misc - Puzzle chests no longer do damage when no gem is submitted<br>");
+			builder.Append("- Misc - Stolen coffer gold is now properly logged<br>");
+			builder.Append("- Trap - Players are no longer throw into the abyss after a Pit trap in Skara<br>");
+			builder.Append("- Pets - Hoard Minion no longer freezes when the Player has a combatant<br>");
+			builder.Append("- Pets - Dead pets no longer abandon their owners who log out for 24hours<br>");
+			builder.Append("- Quest - Tribute quest items no longer change ownership when lifted<br>");
+			builder.Append("- Quest - Assassin quest completion is now properly logs<br>");
+			builder.Append("- Race - Alien character type behaviors now honor the S_AllowAlienChoice setting<br>");
+			builder.Append("- Skill - Provocation no longer sets cooldown when failing to select a 2nd target<br>");
+			builder.Append("- Spell - Elemental soul now produces a soul orb<br>");
+
+			///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+			builder.Append("Version: 1.3.0<br>");
 
 			builder.Append("Changes<br>");
 			builder.Append("- Champs - Rikktor is now much harder<br>");
@@ -28,6 +110,7 @@ namespace Server.Misc
 			builder.Append("- Gather - Reduce logs per tree from 4-9 to 4-6<br>");
 			builder.Append("- Gather - Lumberjacking sparkles now have a light source<br>");
 			builder.Append("- Gather - Reduced skill required to successfully Sand<br>");
+			builder.Append("- Gather - Increased success chance of Logs/Ore that require 100+ skill to completely refine<br>");
 			builder.Append("- Gump - Completely redesigned Runebook gump<br>");
 			builder.Append("- Gump - Update look of Confirmation gump<br>");
 			builder.Append("- Gump - Update look of Breakdown gump<br>");
@@ -50,6 +133,7 @@ namespace Server.Misc
 			builder.Append("- Misc - Pedestals now create multiple stacks of coins when they are over 60k<br>");
 			builder.Append("- Misc - Most items are now autostacked in treasure chests<br>");
 			builder.Append("- Misc - Rare rumors have been slightly revised<br>");
+			builder.Append("- Misc - Stat gain cooldown is no longer reset during Training and Harvesting activities<br>");
 			builder.Append("- Mobs - Players are now immune to peacemaking for 30s after it ends<br>");
 			builder.Append("- Mobs - Reduced health and increased damage of Rotting Corpses<br>");
 			builder.Append("- NPC - Mercantile/guild barter bonus is reduced to +100% of item value, down from +300%<br>");
@@ -69,6 +153,7 @@ namespace Server.Misc
 			builder.Append("         - Blacksmith, Bowyer, Carpentry, Tailor, and Tinker<br>");
 			builder.Append("- Shoppe - All Order rewards (Reputation, Gold, and Points) have been rebalanced<br>");
 			builder.Append("- Shoppe - Rewards for completing Orders are now either Gold or Points<br>");
+			builder.Append("- Shoppe - Add Rewards<br>");
 			builder.Append("- Skill - Stealing cooldown is now 1s, down from 5s<br>");
 			builder.Append("- Spell - AOE damage spells are now reduced to a minimum of 50% damage when hitting more than one target<br>");
 
@@ -78,10 +163,13 @@ namespace Server.Misc
 			builder.Append("- Achievements - Fix entrance info for Mad Archmage and Lich King Dungeons<br>");
 			builder.Append("- Champs - Barracoon's rats now scale with spawn difficulty<br>");
 			builder.Append("- Champs - Final scoreboard is no longer blank<br>");
+			builder.Append("- Craft - Clothing now gets the hue of the fabric used<br>");
 			builder.Append("- Item - Quick fix to prevent crash with locked containers<br>");
 			builder.Append("- Item - Orphaned projectiles are no longer created when using a ranged weapon<br>");
 			builder.Append("- Item - Orphaned clothing are no longer created during dress up<br>");
 			builder.Append("- Item - All spell scrolls now properly indicate their type<br>");
+			builder.Append("- Item - Warfork and Royal Sword can now be sold to vendors<br>");
+			builder.Append("- Item - Soulstone now displays the last user, regardless if it has skills<br>");
 			builder.Append("- Misc - More Fast-player changes<br>");
 			builder.Append("- Misc - Remove bad images from manage Player Vendor gump<br>");
 			builder.Append("- Misc - Traps are now being checked for players with >= 5.0 Remove Trap<br>");
@@ -91,12 +179,22 @@ namespace Server.Misc
 			builder.Append("- Misc - Time Lord is now always invulnerable<br>");
 			builder.Append("- Misc - Fix crash when house no longer has an account owning it<br>");
 			builder.Append("- Misc - The book of truth can now be rumored about<br>");
+			builder.Append("- Misc - Add delay to in-house basement doors to prevent falling through the floor<br>");
+			builder.Append("- Misc - Fix crash when trying to secure an item<br>");
 			builder.Append("- Pets - Experience bonus from Herding is now working<br>");
 			builder.Append("- Quest - Serpent of Balance quest should be completable again<br>");
 			builder.Append("- Skill - Searching cooldown is now set after targeting instead of immediately<br>");
 			builder.Append("- Spell - Add message when Enchant spell fizzles due to having an orb<br>");
 			builder.Append("- Spell - Wrath no longer does doubles damage to one target<br>");
 			builder.Append("- Spell - Restoration now properly restores mana and stamina<br>");
+			builder.Append("- Spell - Cheetah Paws now requires mana to cast<br>");
+			builder.Append("- Spell - Death Knight spells no longer get double benefit from LMC<br>");
+			builder.Append("- Spell - Holy Man spells no longer get double benefit from LMC<br>");
+			builder.Append("- Spell - Jedi spells no longer get double benefit from LMC<br>");
+			builder.Append("- Spell - Research spells no longer get double benefit from LMC<br>");
+			builder.Append("- Spell - Syth spells no longer get double benefit from LMC<br>");
+			builder.Append("- Spell - Holy Man spell costs are now properly deducted<br>");
+			builder.Append("- Spell - Holy Man Banish spell now costs mana and now fizzle<br>");
 			builder.Append(SEPARATOR_LINE);
 
 			///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

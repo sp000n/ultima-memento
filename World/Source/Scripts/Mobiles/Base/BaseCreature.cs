@@ -5845,6 +5845,46 @@ namespace Server.Mobiles
 
 		protected virtual BaseAI ForcedAI { get { return null; } }
 
+		[CommandProperty( AccessLevel.GameMaster )]
+		public bool IsEmpowered
+		{
+			get { return m_AI is OmniAI && ((OmniAI)m_AI).IsEmpowered; }
+			set
+			{
+				if (false == (m_AI is OmniAI)) return;
+
+				((OmniAI)m_AI).IsEmpowered = value;
+			}
+		}
+
+		public override void OnCombatantChange()
+		{
+			base.OnCombatantChange();
+
+			TryEmpower(Combatant);
+		}
+
+		public void ResetEmpower()
+		{
+			if (false == (m_AI is OmniAI)) return;
+
+			IsEmpowered = false;
+		}
+
+		public void TryEmpower(Mobile combatant)
+		{
+			if (MobileUtilities.TryGetMasterPlayer(this) != null) return; // Player creatures don't increase difficulty
+			if (false == (m_AI is OmniAI)) return;
+			if (IsEmpowered) return;
+
+			var master = MobileUtilities.TryGetMasterPlayer(combatant);
+			if (master == null) return;
+
+			if (!master.Temptations.IncreaseMobDifficulty) return;
+
+			IsEmpowered = true;
+		}
+
 		public  void ChangeAIType( AIType NewAI )
 		{
 			if ( m_AI != null )
@@ -8950,6 +8990,7 @@ namespace Server.Mobiles
 
 				CurrentWayPoint = null;//so tamed animals don't try to go back
 
+				ResetEmpower();
 				ControlMaster = m;
 				Controlled = true;
 				ControlTarget = null;
@@ -9804,6 +9845,17 @@ namespace Server.Mobiles
 
 			base.OnSectorActivate();
 		}
+		
+		public override void OnPoisoned( Mobile from, Poison poison, Poison oldPoison )
+		{
+			base.OnPoisoned( from, poison, oldPoison );
+
+			if ( Controlled ) return;
+			if ( false == from is PlayerMobile ) return;
+
+			var maxSkill = (1 + poison.Level) * 25; // 0 to 125
+			from.CheckSkillExplicit( SkillName.Poisoning, 0, maxSkill );
+		}
 
 		private bool m_RemoveIfUntamed;
 
@@ -10153,6 +10205,7 @@ namespace Server.Mobiles
 				if ( m is BaseCreature )
 				{
 					BaseCreature c = (BaseCreature)m;
+					if ( c.Map == Map.Internal ) continue;
 
 					Mobile owner = c.ControlMaster;
 					if ( owner != null && owner.Map == Map.Internal ) continue;

@@ -109,8 +109,8 @@ namespace Server.Misc
 			m_Mobile = newChar;
 
 			newChar.Player = true;
-			newChar.StatCap = 250;
-			MyServerSettings.SkillBegin("default", (PlayerMobile)newChar);
+			newChar.StatCap = 250; 
+			((PlayerMobile)newChar).SetCharacterType( CharacterType.Default );
 			newChar.AccessLevel = args.Account.AccessLevel;
 			newChar.Female = args.Female;
 			newChar.Race = Race.Human;

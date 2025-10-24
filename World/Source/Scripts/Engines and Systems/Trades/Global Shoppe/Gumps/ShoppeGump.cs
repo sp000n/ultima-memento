@@ -1,5 +1,4 @@
 using Server.Gumps;
-using Server.Items;
 using Server.Mobiles;
 using Server.Network;
 
@@ -11,6 +10,7 @@ namespace Server.Engines.GlobalShoppe
 		{
 			Close = 0,
 			Help = 1,
+			ShowRewards = 2,
 			AcceptBase = 50,
 			RejectBase = 100,
 			DoOrderBase = 150,
@@ -83,7 +83,8 @@ namespace Server.Engines.GlobalShoppe
 				y += 35;
 
 				AddItem(102, y, 10922); // Promotional Token
-				TextDefinition.AddHtmlText(this, 153, y, 717, 20, "Shows your reputation bonus, if you are a member of the associated guild.", HtmlColors.BROWN);
+				AddItem(102, y, 0x0EEC, 0x44C); // Gold pile
+				TextDefinition.AddHtmlText(this, 153, y, 717, 20, "Shows your shoppe's earned points.", HtmlColors.BROWN);
 				y += 35;
 
 				AddItem(102, y, 4030); // Open Book
@@ -109,36 +110,45 @@ namespace Server.Engines.GlobalShoppe
 
 				// ------------------------------------------------------------------------------------
 
-				int x_header = 162;
+				const int INSET = 10;
+				int x_header = INSET;
 				int y_header_icon = 50;
 				int y_header_number = y_header_icon + 31;
 				int y_header_word = y_header_number + 22;
 
+				const int ITEM_PADDING = 100;
+
 				AddItem(x_header + 39, y_header_icon, 10283); // Goblet
 				TextDefinition.AddHtmlText(this, x_header, y_header_word, 100, 20, string.Format("<CENTER>{0}</CENTER>", "Reputation"), HtmlColors.BROWN);
 				TextDefinition.AddHtmlText(this, x_header, y_header_number, 100, 20, string.Format("<CENTER>{0}</CENTER>", context.Reputation), HtmlColors.MUSTARD);
-				x_header += 120;
+				x_header += ITEM_PADDING;
 
 				AddItem(x_header + 27, y_header_icon, 3823); // Gold
 				TextDefinition.AddHtmlText(this, x_header, y_header_word, 100, 20, string.Format("<CENTER>{0}</CENTER>", "Gold"), HtmlColors.BROWN);
 				TextDefinition.AddHtmlText(this, x_header, y_header_number, 100, 20, string.Format("<CENTER>{0}</CENTER>", context.Gold), HtmlColors.MUSTARD);
-				x_header += 120;
+				x_header += ITEM_PADDING;
 
-				AddItem(x_header + 38, y_header_icon, 10174); // Sack
-				TextDefinition.AddHtmlText(this, x_header, y_header_word, 100, 20, string.Format("<CENTER>{0}</CENTER>", toolName), HtmlColors.BROWN);
-				TextDefinition.AddHtmlText(this, x_header, y_header_number, 100, 20, string.Format("<CENTER>{0}</CENTER>", context.Tools), HtmlColors.MUSTARD);
-				x_header += 120;
-
-				AddItem(x_header + 23, y_header_icon - 4, 3710); // Crate
-				TextDefinition.AddHtmlText(this, x_header, y_header_word, 100, 20, string.Format("<CENTER>{0}</CENTER>", resourceName), HtmlColors.BROWN);
-				TextDefinition.AddHtmlText(this, x_header, y_header_number, 100, 20, string.Format("<CENTER>{0}</CENTER>", context.Resources), HtmlColors.MUSTARD);
-				x_header += 120;
+				if (supportsOrders)
+				{
+					AddItem(x_header + 23, y_header_icon - 3, 0x0EEC, 0x44C); // Gold pile
+					TextDefinition.AddHtmlText(this, x_header, y_header_word, 100, 20, string.Format("<CENTER>{0}</CENTER>", "Points"), HtmlColors.BROWN);
+					TextDefinition.AddHtmlText(this, x_header, y_header_number, 100, 20, string.Format("<CENTER>{0}</CENTER>", context.Points), HtmlColors.MUSTARD);
+					x_header += ITEM_PADDING;
+				}
 
 				if (supportsCustomers)
 				{
-					AddItem(x_header + 27, y_header_icon, 10922); // Promotional Token
-					TextDefinition.AddHtmlText(this, x_header, y_header_word, 100, 20, string.Format("<CENTER>{0}</CENTER>", "Guild Bonus"), HtmlColors.BROWN);
-					TextDefinition.AddHtmlText(this, x_header, y_header_number, 100, 20, string.Format("<CENTER>{0}</CENTER>", ((ICustomerShoppe)m_Shoppe).GetReputationBonus(from)), HtmlColors.MUSTARD);
+					const int GUMP_WIDTH = 904;
+					x_header = GUMP_WIDTH - INSET - 2 * ITEM_PADDING;
+
+					AddItem(x_header + 38, y_header_icon, 10174); // Sack
+					TextDefinition.AddHtmlText(this, x_header, y_header_word, 100, 20, string.Format("<CENTER>{0}</CENTER>", toolName), HtmlColors.BROWN);
+					TextDefinition.AddHtmlText(this, x_header, y_header_number, 100, 20, string.Format("<CENTER>{0}</CENTER>", context.Tools), HtmlColors.MUSTARD);
+					x_header += ITEM_PADDING;
+
+					AddItem(x_header + 23, y_header_icon - 4, 3710); // Crate
+					TextDefinition.AddHtmlText(this, x_header, y_header_word, 100, 20, string.Format("<CENTER>{0}</CENTER>", resourceName), HtmlColors.BROWN);
+					TextDefinition.AddHtmlText(this, x_header, y_header_number, 100, 20, string.Format("<CENTER>{0}</CENTER>", context.Resources), HtmlColors.MUSTARD);
 				}
 
 				// ------------------------------------------------------------------------------------
@@ -152,30 +162,11 @@ namespace Server.Engines.GlobalShoppe
 					return;
 				}
 
-				TextDefinition.AddHtmlText(this, 21, y, CARD_WIDTH, 20, string.Format("<RIGHT>{0}/{1} Customers</RIGHT>", context.Customers.Count, ShoppeConstants.MAX_CUSTOMERS), HtmlColors.MUSTARD);
-				y += 20;
-
-				if (supportsCustomers)
-				{
-					int CUSTOMERS_PER_PAGE = supportsOrders ? 3 : 7;
-					for (int index = 0; index < CUSTOMERS_PER_PAGE; index++)
-					{
-						if (index < context.Customers.Count)
-						{
-							CustomerContext customer = context.Customers[index];
-							AddCustomerCard(from, (ICustomerShoppe)m_Shoppe, context, customer, index, ref y);
-						}
-						else
-						{
-							AddTextCard(y, "Awaiting Next Customer");
-							y += CARD_HEIGHT;
-							y += 12;
-						}
-					}
-				}
-
 				if (supportsOrders)
 				{
+					AddButton(21, y + 5, 4005, 4005, (int)Actions.ShowRewards, GumpButtonType.Reply, 0);
+					TextDefinition.AddHtmlText(this, 21 + 35, y + 8, CARD_WIDTH, 20, "Purchase Rewards", HtmlColors.MUSTARD);
+
 					y += 10;
 					TextDefinition.AddHtmlText(this, 21, y, CARD_WIDTH, 20, string.Format("<RIGHT>{0}/{1} Orders</RIGHT>", context.Orders.Count, ShoppeConstants.MAX_ORDERS), HtmlColors.MUSTARD);
 					y += 20;
@@ -196,6 +187,28 @@ namespace Server.Engines.GlobalShoppe
 						}
 					}
 				}
+
+				if (supportsCustomers)
+				{
+					TextDefinition.AddHtmlText(this, 21, y, CARD_WIDTH, 20, string.Format("<RIGHT>{0}/{1} Customers</RIGHT>", context.Customers.Count, ShoppeConstants.MAX_CUSTOMERS), HtmlColors.MUSTARD);
+					y += 20;
+
+					int CUSTOMERS_PER_PAGE = supportsOrders ? 3 : 7;
+					for (int index = 0; index < CUSTOMERS_PER_PAGE; index++)
+					{
+						if (index < context.Customers.Count)
+						{
+							CustomerContext customer = context.Customers[index];
+							AddCustomerCard(from, (ICustomerShoppe)m_Shoppe, context, customer, index, ref y);
+						}
+						else
+						{
+							AddTextCard(y, "Awaiting Next Customer");
+							y += CARD_HEIGHT;
+							y += 12;
+						}
+					}
+				}
 			}
 		}
 
@@ -203,6 +216,9 @@ namespace Server.Engines.GlobalShoppe
 		{
 			var buttonID = info.ButtonID;
 			if (buttonID == 0) return;
+
+			var player = sender.Mobile as PlayerMobile;
+			if (player == null) return;
 
 			if ((int)Actions.RejectOrderBase <= buttonID) // Reject Order is higher
 			{
@@ -212,13 +228,13 @@ namespace Server.Engines.GlobalShoppe
 			else if ((int)Actions.CompleteOrderBase <= buttonID) // Complete is higher
 			{
 				var index = buttonID - (int)Actions.CompleteOrderBase;
-				((IOrderShoppe)m_Shoppe).OpenRewardSelectionGump(index, sender.Mobile, m_Context);
+				((IOrderShoppe)m_Shoppe).OpenRewardSelectionGump(index, player, m_Context);
 				return;
 			}
 			else if ((int)Actions.DoOrderBase <= buttonID) // Do Order is higher
 			{
 				var index = buttonID - (int)Actions.DoOrderBase;
-				((IOrderShoppe)m_Shoppe).OpenOrderGump(index, sender.Mobile, m_Context);
+				((IOrderShoppe)m_Shoppe).OpenOrderGump(index, player, m_Context);
 				return;
 			}
 			else if ((int)Actions.RejectBase <= buttonID) // Reject is higher
@@ -229,10 +245,29 @@ namespace Server.Engines.GlobalShoppe
 			else if ((int)Actions.AcceptBase <= buttonID) // Accept is higher
 			{
 				var index = buttonID - (int)Actions.AcceptBase;
-				((CustomerShoppe)m_Shoppe).AcceptCustomer(index, sender.Mobile, m_Context);
+				((CustomerShoppe)m_Shoppe).AcceptCustomer(index, player, m_Context);
+			}
+			else
+			{
+				if (buttonID == (int)Actions.ShowRewards)
+				{
+					player.SendGump(new ShoppeRewardGump(player, m_Shoppe.ShoppeType, 1, () =>
+					{
+						player.SendGump(new ShoppeGump(
+							m_From,
+							m_Shoppe,
+							m_Context,
+							m_Title,
+							m_ToolName,
+							m_ResourceName,
+							buttonID == (int)Actions.Help
+						));
+					}));
+					return;
+				}
 			}
 
-			sender.Mobile.SendGump(new ShoppeGump(
+			player.SendGump(new ShoppeGump(
 				m_From,
 				m_Shoppe,
 				m_Context,

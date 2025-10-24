@@ -1,4 +1,4 @@
-using System;
+using Server.Mobiles;
 
 namespace Server.Items
 {
@@ -14,6 +14,23 @@ namespace Server.Items
 
 		public BasePants( Serial serial ) : base( serial )
 		{
+		}
+
+		public override bool OnEquip(Mobile from)
+		{
+			if (!base.OnEquip(from)) return false;
+			if (false == from is PlayerMobile) return true;
+
+			Layer = ((PlayerMobile)from).Temptations.CanWearTightPants ? Layer.InnerLegs : Layer.Pants;
+			
+			return true;
+		}
+
+		public override void OnRemoved(object parent)
+		{
+			base.OnRemoved(parent);
+
+			Layer = Layer.Pants;
 		}
 
 		public override void Serialize( GenericWriter writer )

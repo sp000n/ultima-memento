@@ -2,11 +2,13 @@ using System;
 using Server;
 using Server.Misc;
 using Server.Mobiles;
+using Server.Temptation;
 
 namespace Server.Misc
 {
 	public class SkillCheck
 	{
+		public static bool DisableSkillGains = false;
 		private static readonly bool AntiMacroCode = MyServerSettings.NoMacroing();		// Change this to false to disable anti-macro code
 		public static TimeSpan AntiMacroExpire = TimeSpan.FromMinutes( 5.0 ); 			// How long do we remember targets/locations?
 		public const int Allowance = 3;													// How many times may we use the same location/target for gain
@@ -179,19 +181,14 @@ namespace Server.Misc
 					gc *= 0.38;
 				else if (skill.Base <= 125)
 					gc *= 0.38;
+				
+				if (((PlayerMobile)from).Temptations.AcceleratedSkillGain)
+					gc *= 1.25;
 			}
 			
-			if ( from.Alive && ( ( gc >= Utility.RandomDouble() && AllowGain( from, skill, amObj ) ) || skill.Base < 10.0 ) )
+			if ( from.Alive && !DisableSkillGains && ( ( gc >= Utility.RandomDouble() && AllowGain( from, skill, amObj ) ) || skill.Base < 10.0 ) )
 			{
-				// CAN ONLY GAIN SEAFARING SKILL ON A BOAT AFTER REACHING 50
-				if ( !Worlds.IsOnBoat( from ) && skill.SkillName == SkillName.Seafaring && from.Skills[SkillName.Seafaring].Base >= 50 )
-				{
-					from.SendMessage("You would get better at seafaring if you fished from a boat.");
-				}
-				else
-				{
-					Gain( from, skill );
-				}
+				Gain( from, skill );
 			}
 
 			return success;
@@ -544,24 +541,16 @@ namespace Server.Misc
 		private static TimeSpan m_StatGainDelay = MyServerSettings.StatGainDelay();
 		private static TimeSpan m_PetStatGainDelay = MyServerSettings.PetStatGainDelay();
 
-		public static void ResetStatGain( Mobile from, int extra )
-		{
-			if ( extra < 2 )
-			{
-				from.LastStrGain = DateTime.Now.AddMinutes(-60.01);
-				from.LastDexGain = DateTime.Now.AddMinutes(-60.01);
-				from.LastIntGain = DateTime.Now.AddMinutes(-60.01);
-			}
-		}
-
 		public static TimeSpan GetCooldownRemaining(PlayerMobile player, StatType stat)
 		{
+			var gainDelay = player.Temptations.ReduceStatGainDelay ? TimeSpan.FromMinutes(5) : m_StatGainDelay;
+
 			DateTime end;
 			switch( stat )
 			{
-				case StatType.Dex: end = player.LastDexGain + m_StatGainDelay; break;
-				case StatType.Int: end = player.LastIntGain + m_StatGainDelay; break;
-				case StatType.Str: end = player.LastStrGain + m_StatGainDelay; break;
+				case StatType.Dex: end = player.LastDexGain + gainDelay; break;
+				case StatType.Int: end = player.LastIntGain + gainDelay; break;
+				case StatType.Str: end = player.LastStrGain + gainDelay; break;
 				default: return TimeSpan.Zero;
 			}
 			

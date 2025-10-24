@@ -28,21 +28,29 @@ namespace Server.Mobiles
 	[Flags]
 	public enum PlayerFlag // First 16 bits are reserved for default-distro use, start custom flags at 0x00010000
 	{
-		None = 0x00000000,
-		Glassblowing = 0x00000001,
-		Masonry = 0x00000002,
-		SandMining = 0x00000004,
-		StoneMining = 0x00000008,
-		ToggleMiningStone = 0x00000010,
-		KarmaLocked = 0x00000020,
-		AutoRenewInsurance = 0x00000040,
-		UseOwnFilter = 0x00000080,
-		PublicInfo = 0x00000100,
-		PagingSquelched = 0x00000200,
-		Young = 0x00000400,
-		AcceptGuildInvites = 0x00000800,
-		NotUsedEnumFlag = 0x00001000,
-		HasStatReward = 0x00002000
+		None					= 0x00000000,
+		Glassblowing			= 0x00000001,
+		Masonry					= 0x00000002,
+		SandMining				= 0x00000004,
+		StoneMining				= 0x00000008,
+		ToggleMiningStone		= 0x00000010,
+		KarmaLocked				= 0x00000020,
+		AutoRenewInsurance		= 0x00000040,
+		UseOwnFilter			= 0x00000080,
+		PublicInfo				= 0x00000100,
+		PagingSquelched			= 0x00000200,
+		Young					= 0x00000400,
+		AcceptGuildInvites		= 0x00000800,
+		NotUsedEnumFlag			= 0x00001000,
+		HasStatReward			= 0x00002000
+	}
+
+	public enum CharacterType
+	{
+		Default,
+		Fugitive,
+		Savage,
+		Alien,
 	}
 
 	public enum NpcGuild
@@ -75,10 +83,6 @@ namespace Server.Mobiles
 
 	public class PlayerMobile : Mobile
 	{
-		private Timer Craft_Msg_Timer;
-		private Timer Craft_Snd_Timer;
-		private Timer Craft_Aft_Timer;
-
 		public bool WarnedSkaraBrae;
 		public bool WarnedBottleCity;
 
@@ -154,7 +158,7 @@ namespace Server.Mobiles
 		private bool m_SneakDamage;
 		private PlayerFlag m_Flags;
 		private int m_StepsTaken;
-		private int m_Fugitive;
+		private bool m_InnocentFugitive;
 		private bool m_IsStealthing; // IsStealthing should be moved to Server.Mobiles
 		private bool m_IgnoreMobiles; // IgnoreMobiles should be moved to Server.Mobiles
 		private int m_NonAutoreinsuredItems; // number of items that could not be automaitically reinsured because gold in bank was not enough
@@ -238,11 +242,14 @@ namespace Server.Mobiles
 			set { m_AllianceMessageHue = value; }
 		}
 
-		[CommandProperty(AccessLevel.GameMaster)]
+		/// <summary>
+		/// 1 = Fugitive + not redeemed
+		/// </summary>
+		[CommandProperty( AccessLevel.GameMaster )]
 		public int Fugitive
 		{
-			get { return m_Fugitive; }
-			set { m_Fugitive = value; }
+			get{ return CharacterType != CharacterType.Fugitive || m_InnocentFugitive ? 0 : 1; }
+			set{ m_InnocentFugitive = value == 0; }
 		}
 
 		public int StepsTaken
@@ -353,6 +360,12 @@ namespace Server.Mobiles
 
 		[CommandProperty(AccessLevel.GameMaster)]
 		public bool SuppressVendorTooltip { get; set; }
+
+		[CommandProperty( AccessLevel.GameMaster )]
+		public bool SingleAttemptID { get; set; }
+
+		[CommandProperty( AccessLevel.GameMaster )]
+		public bool ColorlessFabricBreakdown { get; set; }
 
 		#endregion
 
@@ -1339,38 +1352,43 @@ namespace Server.Mobiles
 				strBase = this.Str; //this.Str already includes GetStatOffset/str
 				strOffs = AosAttributes.GetValue(this, AosAttribute.BonusHits);
 
-				if (Core.ML && strOffs > 25 && AccessLevel <= AccessLevel.Player)
-					strOffs = 25;
+				// Allow BonusHits to compensate for missing Str, but don't exceed it's cap
+				var value = Math.Min(
+					MyServerSettings.PlayerLevelMod( STAT_CAP, this ) + 25,
+					MyServerSettings.PlayerLevelMod( strBase, this )  + strOffs
+				);
 
-				if (AnimalForm.UnderTransformation(this, typeof(MysticalFox)) || AnimalForm.UnderTransformation(this, typeof(GreyWolf)))
-					strOffs += 20;
+				if ( AnimalForm.UnderTransformation( this, typeof( MysticalFox ) ) || AnimalForm.UnderTransformation( this, typeof( GreyWolf ) ) )
+					value += 20;
 
-				return (MyServerSettings.PlayerLevelMod(strBase, this)) + strOffs;
+				return value;
 			}
 		}
 
 		[CommandProperty(AccessLevel.GameMaster)]
 		public override int StamMax
 		{
-			get { return (MyServerSettings.PlayerLevelMod(base.StamMax, this)) + AosAttributes.GetValue(this, AosAttribute.BonusStam); }
+			get{ return Math.Max( 10, MyServerSettings.PlayerLevelMod( base.StamMax, this ) + AosAttributes.GetValue( this, AosAttribute.BonusStam ) ); }
 		}
 
 		[CommandProperty(AccessLevel.GameMaster)]
 		public override int ManaMax
 		{
-			get { return (MyServerSettings.PlayerLevelMod(base.ManaMax, this)) + AosAttributes.GetValue(this, AosAttribute.BonusMana); }
+			get{ return Math.Max( 10, MyServerSettings.PlayerLevelMod( base.ManaMax, this ) + AosAttributes.GetValue( this, AosAttribute.BonusMana ) ); }
 		}
 		#endregion
 
 		#region Stat Getters/Setters
 
-		[CommandProperty(AccessLevel.GameMaster)]
+		private const int STAT_CAP = 150; // Max stat cap
+
+		[CommandProperty( AccessLevel.GameMaster )]
 		public override int Str
 		{
 			get
 			{
-				if (Core.ML && this.AccessLevel == AccessLevel.Player)
-					return Math.Min(base.Str, 150);
+				if( Core.ML && this.AccessLevel == AccessLevel.Player )
+					return Math.Min( base.Str, STAT_CAP );
 
 				return base.Str;
 			}
@@ -1385,8 +1403,8 @@ namespace Server.Mobiles
 		{
 			get
 			{
-				if (Core.ML && this.AccessLevel == AccessLevel.Player)
-					return Math.Min(base.Int, 150);
+				if( Core.ML && this.AccessLevel == AccessLevel.Player )
+					return Math.Min( base.Int, STAT_CAP );
 
 				return base.Int;
 			}
@@ -1401,8 +1419,8 @@ namespace Server.Mobiles
 		{
 			get
 			{
-				if (Core.ML && this.AccessLevel == AccessLevel.Player)
-					return Math.Min(base.Dex, 150);
+				if( Core.ML && this.AccessLevel == AccessLevel.Player )
+					return Math.Min( base.Dex, STAT_CAP );
 
 				return base.Dex;
 			}
@@ -1464,40 +1482,6 @@ namespace Server.Mobiles
 			m_NextMovementTime += speed;
 
 			return true;
-		}
-
-		public static void SkillVerification(Mobile m)
-		{
-			if (m is PlayerMobile)
-			{
-				int record = ((PlayerMobile)m).SkillStart + ((PlayerMobile)m).SkillBoost + ((PlayerMobile)m).SkillEther;
-
-				if (m.Skills.Cap != record)
-				{
-					MyServerSettings.SkillBegin("default", (PlayerMobile)m);
-					((PlayerMobile)m).Fugitive = 0;
-					for (int i = 0; i < m.Skills.Length; i++)
-					{
-						Skill skill = (Skill)m.Skills[i];
-						skill.Base = 0;
-					}
-				}
-
-				if (((PlayerMobile)m).SkillEther != 5000 && m.StatCap != 250)
-				{
-					m.StatCap = 250;
-					m.RawStr = 20;
-					m.RawInt = 20;
-					m.RawDex = 20;
-				}
-				else if (((PlayerMobile)m).SkillEther == 5000 && m.StatCap != 300)
-				{
-					m.StatCap = 300;
-					m.RawStr = 20;
-					m.RawInt = 20;
-					m.RawDex = 20;
-				}
-			}
 		}
 
 		public override bool CheckMovement(Direction d, out int newZ)
@@ -2286,6 +2270,12 @@ namespace Server.Mobiles
 
 		public override void Resurrect()
 		{
+			if (Temptations.HasPermanentDeath)
+			{
+				SendMessage("We warned you it was dangerous. You cannot be resurrected.");
+				return;
+			}
+
 			bool wasAlive = this.Alive;
 
 			base.Resurrect();
@@ -2301,13 +2291,13 @@ namespace Server.Mobiles
 
 			switch (Utility.Random(7))
 			{
-				case 0: LoggingFunctions.LogStandard(this, "has returned from the realm of the dead"); break;
-				case 1: LoggingFunctions.LogStandard(this, "was brought back to the world of the living"); break;
-				case 2: LoggingFunctions.LogStandard(this, "has been restored to life"); break;
-				case 3: LoggingFunctions.LogStandard(this, "has been brought back from the grave"); break;
-				case 4: LoggingFunctions.LogStandard(this, "has been resurrected to this world"); break;
-				case 5: LoggingFunctions.LogStandard(this, "has returned to life after death"); break;
-				case 6: LoggingFunctions.LogStandard(this, "was resurrected for another chance at life"); break;
+				case 0: LoggingFunctions.LogStandard( this, "has returned from the realm of the dead", false );		break;
+				case 1: LoggingFunctions.LogStandard( this, "was brought back to the world of the living", false );	break;
+				case 2: LoggingFunctions.LogStandard( this, "has been restored to life", false );					break;
+				case 3: LoggingFunctions.LogStandard( this, "has been brought back from the grave", false );		break;
+				case 4: LoggingFunctions.LogStandard( this, "has been resurrected to this world", false );			break;
+				case 5: LoggingFunctions.LogStandard( this, "has returned to life after death", false );			break;
+				case 6: LoggingFunctions.LogStandard( this, "was resurrected for another chance at life", false );	break;
 			}
 
 			if (this.QuestArrow != null) { this.QuestArrow.Stop(); }
@@ -2733,6 +2723,7 @@ namespace Server.Mobiles
 			m_LongTermElapse = TimeSpan.FromHours(40.0);
 
 			m_GuildRank = Guilds.RankDefinition.Lowest;
+			ColorlessFabricBreakdown = true;
 		}
 
 		public override bool MutateSpeech(List<Mobile> hears, ref string text, ref object context)
@@ -2909,8 +2900,9 @@ namespace Server.Mobiles
 		{
 			get
 			{
-				if (SkillStart == 40000) { return 0; } // Aliens never have Luck
-				return AosAttributes.GetValue(this, AosAttribute.Luck);
+				if ( CharacterType == CharacterType.Alien && MySettings.S_AllowAlienChoice ) { return 0; } // Aliens never have Luck
+
+				return AosAttributes.GetValue( this, AosAttribute.Luck );
 			}
 		}
 
@@ -3202,19 +3194,52 @@ namespace Server.Mobiles
 
 		/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-		[CommandProperty(AccessLevel.GameMaster)]
-		public int SkillStart { get; set; }
+		[CommandProperty( AccessLevel.GameMaster )]
+		public bool IsTitanOfEther { get; set; }
 
-		[CommandProperty(AccessLevel.GameMaster)]
-		public int SkillBoost { get; set; }
+		[CommandProperty( AccessLevel.GameMaster )]
+		public CharacterType CharacterType { get; private set; }
 
-		[CommandProperty(AccessLevel.GameMaster)]
-		public int SkillEther { get; set; }
+		public void SetCharacterType( CharacterType type )
+		{
+			CharacterType = type;
+			RefreshSkillCap();
+		}
+
+		public void RefreshSkillCap()
+		{
+			var baseAmount = 1000 * MyServerSettings.DEFAULT_SKILL_COUNT;
+			var boostAmount = 1000 * MyServerSettings.SkillBoostCount();
+			var typeAmount = 1000 * MyServerSettings.StartTypeBonusSkillCount( CharacterType );
+
+			var titanAmount = IsTitanOfEther
+				? Temptations.LimitTitanBonus
+					? 2000
+					: 5000
+				: 0;
+
+			Skills.Cap = baseAmount + boostAmount + typeAmount + titanAmount;
+		}
 
 		/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 		[CommandProperty(AccessLevel.GameMaster)]
 		public bool IgnoreVendorGoldSafeguard { get; set; }
+
+		[CommandProperty( AccessLevel.GameMaster )]
+		public Temptation.PlayerContext Temptations
+		{
+			get { return Temptation.TemptationEngine.Instance.GetContextOrDefault(this); }
+			set { }
+		}
+
+		[CommandProperty( AccessLevel.GameMaster )]
+		public bool IsJester
+		{
+			get { return GetPlayerInfo.isJester(this); }
+			set { }
+		}
+
 
 		private bool m_NeedRemoveIDSkills = false;
 
@@ -3227,6 +3252,19 @@ namespace Server.Mobiles
 
 			switch (version)
 			{
+				case 48:
+					ColorlessFabricBreakdown = reader.ReadBool();
+					goto case 47;
+				case 47:
+					if (version == 47) ColorlessFabricBreakdown = true;
+
+					SingleAttemptID = reader.ReadBool();
+					goto case 46;
+				case 46:
+					IsTitanOfEther = reader.ReadBool();
+					CharacterType = (CharacterType)reader.ReadInt();
+					m_InnocentFugitive = reader.ReadBool();
+					goto case 45;
 				case 45:
 					m_NeedRemoveIDSkills = reader.ReadBool();
 					goto case 44;
@@ -3290,62 +3328,20 @@ namespace Server.Mobiles
 						goto case 33;
 					}
 				case 33:
+				{
+					if ( version < 46 )
 					{
-						SkillStart = reader.ReadInt();
-						SkillBoost = reader.ReadInt();
-						SkillEther = reader.ReadInt();
+						var skillStart = reader.ReadInt();
+						var skillBoost = reader.ReadInt();
+						var skillEther = reader.ReadInt();
 
-						if (SkillStart < 1)
-						{
-							SkillBoost = MyServerSettings.SkillBoost();
+						if (skillStart == 40000) CharacterType = CharacterType.Alien;
+						else if (skillStart == 13000) CharacterType = CharacterType.Fugitive;
+						else if (skillStart == 11000) CharacterType = CharacterType.Savage;
+						else CharacterType = CharacterType.Default;
 
-							if (Skills.Cap == 11000)
-							{
-								SkillStart = 11000;
-							}
-							else if (Skills.Cap == 16000)
-							{
-								SkillStart = 11000;
-								SkillEther = 5000;
-							}
-							else if (Skills.Cap == 10000)
-							{
-								SkillStart = 10000;
-							}
-							else if (Skills.Cap == 15000)
-							{
-								SkillStart = 10000;
-								SkillEther = 5000;
-							}
-							else if (Skills.Cap == 13000)
-							{
-								SkillStart = 13000;
-							}
-							else if (Skills.Cap == 18000)
-							{
-								SkillStart = 13000;
-								SkillEther = 5000;
-							}
-							else if (Skills.Cap == 40000)
-							{
-								SkillStart = 40000;
-							}
-							else if (Skills.Cap == 45000)
-							{
-								SkillStart = 40000;
-								SkillEther = 5000;
-							}
-							else
-							{
-								SkillStart = 10000;
-								SkillEther = 0;
-							}
-						}
-
-						if (SkillBoost < MyServerSettings.SkillBoost())
-							SkillBoost = MyServerSettings.SkillBoost();
-
-						Skills.Cap = SkillStart + SkillBoost + SkillEther;
+						if (skillEther > 0) IsTitanOfEther = true;
+					}
 
 						goto case 32;
 					}
@@ -3505,12 +3501,12 @@ namespace Server.Mobiles
 					}
 				case 17: // changed how DoneQuests is serialized
 				case 16:
-					{
-						if (version < 36) { int NotUsed8 = reader.ReadEncodedInt(); }
-						if (version < 36) { int NotUsed9 = reader.ReadEncodedInt(); }
-						m_Fugitive = reader.ReadEncodedInt();
-						goto case 15;
-					}
+				{
+					if ( version < 36 ){ int NotUsed8 = reader.ReadEncodedInt(); }
+					if ( version < 36 ){ int NotUsed9 = reader.ReadEncodedInt(); }
+					if ( version < 46 ) { Fugitive = reader.ReadEncodedInt(); }
+					goto case 15;
+				}
 				case 15:
 					{
 						if (version < 36) { DateTime NotUsed10 = reader.ReadDeltaTime(); }
@@ -3653,7 +3649,10 @@ namespace Server.Mobiles
 			else if (version < 38)
 				CharacterGuilds = 0;
 
-			Timer.DelayCall(TimeSpan.FromSeconds(5.0), new TimerStateCallback(ResetThings), this);
+			// Force to latest configured value and resync skill cap
+			RefreshSkillCap();
+
+			Timer.DelayCall( TimeSpan.FromSeconds( 5.0 ), new TimerStateCallback( ResetThings ), this );
 		}
 
 		private void ResetThings(object state)
@@ -3682,7 +3681,14 @@ namespace Server.Mobiles
 
 			base.Serialize(writer);
 
-			writer.Write((int)45); // version
+			writer.Write( (int) 48 ); // version
+
+			writer.Write( ColorlessFabricBreakdown );
+			writer.Write( SingleAttemptID );
+
+			writer.Write( IsTitanOfEther );
+			writer.Write( (int)CharacterType );
+			writer.Write( m_InnocentFugitive );
 
 			writer.Write(m_NeedRemoveIDSkills);
 			writer.Write(SuppressVendorTooltip);
@@ -3706,12 +3712,8 @@ namespace Server.Mobiles
 
 			writer.Write(m_InnTime);
 
-			writer.Write(UsingAncientBook);
-			writer.Write(SpellBarsArch4);
-
-			writer.Write(SkillStart);
-			writer.Write(SkillBoost);
-			writer.Write(SkillEther);
+			writer.Write( UsingAncientBook );
+			writer.Write( SpellBarsArch4 );
 
 			writer.Write(m_Camp);
 			writer.Write(m_Bedroll);
@@ -3786,10 +3788,8 @@ namespace Server.Mobiles
 			writer.WriteEncodedInt(m_AllianceMessageHue);
 			writer.WriteEncodedInt(m_GuildMessageHue);
 
-			writer.WriteEncodedInt(m_GuildRank.Rank);
-			writer.Write(m_LastOnline);
-
-			writer.WriteEncodedInt((int)m_Fugitive);
+			writer.WriteEncodedInt( m_GuildRank.Rank );
+			writer.Write( m_LastOnline );
 
 			bool useMods = (m_HairModID != -1 || m_BeardModID != -1);
 

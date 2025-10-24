@@ -7179,6 +7179,11 @@ namespace Server
 			Say( number, "" );
 		}
 
+		public void SayHued( int hue, string text )
+		{
+			PublicOverheadMessage( MessageType.Regular, hue, false, text );
+		}
+
 		public void Say( int number, string args )
 		{
 			PublicOverheadMessage( MessageType.Regular, m_SpeechHue, number, args );
@@ -12009,15 +12014,20 @@ namespace Server
 			PrivateOverheadMessage( MessageType.Label, hue, m_AsciiClickMessage, val, from.NetState );
 		}
 
+		public bool CheckSkillExplicit( SkillName skill, double minSkill, double maxSkill )
+		{
+			if( m_SkillCheckLocationHandler == null )
+				return false;
+			else
+				return m_SkillCheckLocationHandler( this, skill, minSkill, maxSkill );
+		}
+
 		public bool CheckSkill( SkillName skill, double minSkill, double maxSkill )
 		{
 			if ( maxSkill >= 100.0 )
 				maxSkill = 126.0;
 
-			if( m_SkillCheckLocationHandler == null )
-				return false;
-			else
-				return m_SkillCheckLocationHandler( this, skill, minSkill, maxSkill );
+			return CheckSkillExplicit( skill, minSkill, maxSkill );
 		}
 
 		public bool CheckSkill( SkillName skill, double chance )
@@ -12028,15 +12038,20 @@ namespace Server
 				return m_SkillCheckDirectLocationHandler( this, skill, chance );
 		}
 
-		public bool CheckTargetSkill( SkillName skill, object target, double minSkill, double maxSkill )
+		public bool CheckTargetSkillExplicit( SkillName skill, object target, double minSkill, double maxSkill )
 		{
-			if ( maxSkill >= 100.0 )
-				maxSkill = 126.0;
-
 			if( m_SkillCheckTargetHandler == null )
 				return false;
 			else
 				return m_SkillCheckTargetHandler( this, skill, target, minSkill, maxSkill );
+		}
+
+		public bool CheckTargetSkill( SkillName skill, object target, double minSkill, double maxSkill )
+		{
+			if ( maxSkill >= 100.0 )
+				maxSkill = 126.0;
+			
+			return CheckTargetSkillExplicit( skill, target, minSkill, maxSkill );
 		}
 
 		public bool CheckTargetSkill( SkillName skill, object target, double chance )
