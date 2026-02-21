@@ -79,11 +79,11 @@ namespace Server.Items
             int headerHeight = 100; // Title (20) + Instructions (50-120)
             int navigationHeight = 30; // Prev/Next buttons
             int templateNameHeight = 20; // Template name
-            int descriptionHeight = 50; // Description
-            int skillsHeight = 160; // 8 rows at 20px each
+            int descriptionHeight = 50; // Descriptionint 
+            int skillsHeight = 170; // 9 rows (Skills label + 16 max in 2 columns)
             int statsHeight = 80; // 4 rows (Stats label + 3 stats)
-            int footerHeight = 30; // Apply and Cancel buttons
-            int totalHeight = headerHeight + navigationHeight + templateNameHeight + descriptionHeight + skillsHeight + statsHeight + footerHeight; // 470px
+            int footerHeight = 70; // Apply, Cancel buttons and some slop
+            int totalHeight = headerHeight + navigationHeight + templateNameHeight + descriptionHeight + skillsHeight + statsHeight + footerHeight;
 
             AddPage(0);
             AddBackground(0, 0, 450, totalHeight, 9200);
@@ -135,13 +135,13 @@ namespace Server.Items
             AddLabel(40, y, 0, String.Format("Dexterity: {0}", template.Dexterity));
             y += 20;
             AddLabel(40, y, 0, String.Format("Intelligence: {0}", template.Intelligence));
-            y += 20;
+            y += 30;
 
             // Apply and Cancel buttons (bottom-left and bottom-right)
             AddButton(20, y, 4023, 4025, 1, GumpButtonType.Reply, 0); // Apply
             AddLabel(50, y, 1153, "Apply Template");
-            AddButton(390, y, 4017, 4019, 4, GumpButtonType.Reply, 0); // Cancel
-            AddLabel(420, y, 1153, "Cancel");
+            AddButton(370, y, 4017, 4019, 4, GumpButtonType.Reply, 0); // Cancel
+            AddLabel(400, y, 1153, "Cancel");
         }
 
         public override void OnResponse(NetState sender, RelayInfo info)

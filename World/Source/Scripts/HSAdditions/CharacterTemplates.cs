@@ -22,66 +22,97 @@ namespace Server.Mobiles
             Templates.Add(freshStart);
 
             // Tamer Bard
-            var tamerBard = new CharacterTemplate("Tamer Bard", 125, 100, 25, "A master of animals and music, adept at taming creatures and soothing with song.");
-            tamerBard.AddSkill("AnimalTaming", 100);
-            tamerBard.AddSkill("Druidism", 100);
-            tamerBard.AddSkill("Veterinary", 100);
-            tamerBard.AddSkill("Musicianship", 100);
-            tamerBard.AddSkill("Peacemaking", 100);
-            tamerBard.AddSkill("Camping", 100);
-            tamerBard.AddSkill("RemoveTrap", 100);
-            tamerBard.AddSkill("MagicResist", 100);
-            Templates.Add(tamerBard);
+            var tamerPure = new CharacterTemplate("Pure Tamer", 125, 100, 25, "A master of animals.");
+            tamerPure.AddSkill("AnimalTaming", 100);
+            tamerPure.AddSkill("Druidism", 100);
+            tamerPure.AddSkill("Veterinary", 100);
+            tamerPure.AddSkill("Herding", 100);
+            // The basics.
+            tamerPure.AddSkill("Camping", 100);
+            tamerPure.AddSkill("Searching", 100);
+            tamerPure.AddSkill("RemoveTrap", 80);
+            tamerPure.AddSkill("MagicResist", 80);
+            // The loot rolls.
+            tamerPure.AddSkill("ArmsLore", 60);
+            tamerPure.AddSkill("Mercantile", 60);
+            tamerPure.AddSkill("Tasting", 60);
+            Templates.Add(tamerPure);
+            // 940 Total.
 
-            // Mage
-            var mage = new CharacterTemplate("Mage", 75, 25, 125, "A powerful spellcaster with high intelligence, skilled in magery and meditation.");
-            mage.AddSkill("Magery", 100);
-            mage.AddSkill("Meditation", 100);
-            mage.AddSkill("Wrestling", 100);
-            Templates.Add(mage);
+            // Stealth Ranged
+            var stealthRanged = new CharacterTemplate("Stealth Ranged Assassin", 130, 100, 20, "Death from the shadows and all that.");
+            stealthRanged.AddSkill("Hiding", 100);
+            stealthRanged.AddSkill("Stealth", 100);
+            stealthRanged.AddSkill("Anatomy", 100);
+            stealthRanged.AddSkill("Marksmanship", 100);
+            stealthRanged.AddSkill("Healing", 80);
+            // The basics.
+            stealthRanged.AddSkill("Camping", 100);
+            stealthRanged.AddSkill("Searching", 100);
+            stealthRanged.AddSkill("RemoveTrap", 100);
+            // The loot rolls.
+            stealthRanged.AddSkill("ArmsLore", 60);
+            stealthRanged.AddSkill("Mercantile", 60);
+            stealthRanged.AddSkill("Tasting", 60);
+            Templates.Add(stealthRanged);
+            // 1000 Total.
 
-            // Warrior
-            var warrior = new CharacterTemplate("Warrior", 100, 100, 25, "A strong and agile fighter, proficient in swordsmanship and combat tactics.");
-            warrior.AddSkill("Swords", 100);
-            warrior.AddSkill("Tactics", 100);
-            warrior.AddSkill("Anatomy", 100);
-            warrior.AddSkill("Healing", 100);
-            Templates.Add(warrior);
+            // Stealth Fencing
+            var stealthFencing = new CharacterTemplate("Stealth Fencing Assassin", 130, 100, 20, "Death from the shadows and all that.");
+            stealthFencing.AddSkill("Hiding", 100);
+            stealthFencing.AddSkill("Stealth", 100);
+            stealthFencing.AddSkill("Anatomy", 100);
+            stealthFencing.AddSkill("Fencing", 100);
+            stealthFencing.AddSkill("Healing", 80);
+            // The basics.
+            stealthFencing.AddSkill("Camping", 100);
+            stealthFencing.AddSkill("Searching", 100);
+            stealthFencing.AddSkill("RemoveTrap", 100);
+            // The loot rolls.
+            stealthFencing.AddSkill("ArmsLore", 60);
+            stealthFencing.AddSkill("Mercantile", 60);
+            stealthFencing.AddSkill("Tasting", 60);
+            Templates.Add(stealthFencing);
+            // 1000 Total.
 
-            // Necromancer
-            var necromancer = new CharacterTemplate("Necromancer", 60, 60, 105, "A dark mage skilled in necromancy and spirit communication.");
-            necromancer.AddSkill("Necromancy", 100);
-            necromancer.AddSkill("SpiritSpeak", 100);
-            necromancer.AddSkill("Meditation", 100);
-            CharacterTemplate.Templates.Add(necromancer);
+            // Stealth Macer
+            var stealthMacer = new CharacterTemplate("Stealth Bludgeoning Assassin", 130, 100, 20, "Death by blackjack.");
+            stealthMacer.AddSkill("Hiding", 100);
+            stealthMacer.AddSkill("Stealth", 100);
+            stealthMacer.AddSkill("Anatomy", 100);
+            stealthMacer.AddSkill("Bludgeoning", 100);
+            stealthMacer.AddSkill("Healing", 80);
+            // The basics.
+            stealthMacer.AddSkill("Camping", 100);
+            stealthMacer.AddSkill("Searching", 100);
+            stealthMacer.AddSkill("RemoveTrap", 100);
+            // The loot rolls.
+            stealthMacer.AddSkill("ArmsLore", 60);
+            stealthMacer.AddSkill("Mercantile", 60);
+            stealthMacer.AddSkill("Tasting", 60);
+            Templates.Add(stealthMacer);
+            // 1000 Total.
 
-            // Warrior - Archer
-            var warriorarcher = new CharacterTemplate("Warrior-Archer", 80, 120, 25, "A sharpshooter excelling in ranged combat and precision.");
-            warriorarcher.AddSkill("Archery", 100);
-            warriorarcher.AddSkill("Tactics", 100);
-            warriorarcher.AddSkill("Anatomy", 100);
-            warriorarcher.AddSkill("Healing", 100);
-            CharacterTemplate.Templates.Add(warriorarcher);
+            // StealthMage
+            var stealthMage = new CharacterTemplate("Stealth Mage", 100, 50, 100, "Death from the shadows and all that.");
+            stealthMage.AddSkill("Hiding", 100);
+            stealthMage.AddSkill("Stealth", 100);
+            stealthMage.AddSkill("Anatomy", 100);
+            stealthMage.AddSkill("FistFighting", 100);
 
-            // Warrior - Fencer
-            var warriorfencer = new CharacterTemplate("Warrior-Fencer", 80, 120, 25, "A sharpshooter excelling in ranged combat and precision.");
-            warriorfencer.AddSkill("Fencing", 100);
-            warriorfencer.AddSkill("Tactics", 100);
-            warriorfencer.AddSkill("Anatomy", 100);
-            warriorfencer.AddSkill("Healing", 100);
-            CharacterTemplate.Templates.Add(warriorfencer);
+            stealthMage.AddSkill("Magery", 100);
+            stealthMage.AddSkill("Psychology", 100);
+            stealthMage.AddSkill("Meditation", 80);
+            // The basics.
+            stealthMage.AddSkill("RemoveTrap", 80);
+            stealthMage.AddSkill("MagicResist", 60);
+            // The loot rolls.
+            stealthMage.AddSkill("ArmsLore", 60);
+            stealthMage.AddSkill("Mercantile", 60);
+            stealthMage.AddSkill("Tasting", 60);
+            Templates.Add(stealthMage);
+            // 1000 Total.
 
-            var testTemplate = new CharacterTemplate("Test Template", 80, 80, 65, "A template with many skills for testing.");
-            testTemplate.AddSkill("Magery", 100);
-            testTemplate.AddSkill("Meditation", 100);
-            testTemplate.AddSkill("Wrestling", 100);
-            testTemplate.AddSkill("Tactics", 100);
-            testTemplate.AddSkill("Anatomy", 100);
-            testTemplate.AddSkill("Healing", 100);
-            testTemplate.AddSkill("Swords", 100);
-            testTemplate.AddSkill("Archery", 100);
-            testTemplate.AddSkill("Taming", 100); // 9th skill, should appear in second column
-            CharacterTemplate.Templates.Add(testTemplate);
         }
 
         public CharacterTemplate(string name, int str, int dex, int intel, string description)

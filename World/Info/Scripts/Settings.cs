@@ -216,7 +216,7 @@ namespace Server
 		// The system default is 70. If you set this to 60, then a player can only achieve a maximum of 60 in each of the
 		// resistance categories (physical, cold, fire, poison, and energy).
 
-		public static int S_MaxResistance = 70;
+		public static int S_MaxResistance = 90;
 
 		// These are values for resurrection behaviors. The first is the character level where you start to pay tribute for being
 		// resurrected. Character levels range from 1 to 100, where a character cannot avoid fees at level 100. There is also
@@ -224,8 +224,8 @@ namespace Server
 		// setting, and it cannot be lower than 1. If it was set to 20, and a charcter was level 10, then their resurrection cost
 		// would be a base of 200 gold/tithe ( 20 x 10 ).
 
-		public static int S_DeathPayLevel = 5;
-		public static int S_DeathPayAmount = 1;
+		public static int S_DeathPayLevel = 15;
+		public static int S_DeathPayAmount = 10;
 
 		// Spell damage toward monsters can be between 25 and 200 percent.
 
@@ -238,14 +238,14 @@ namespace Server
 		// Maximum amount of lower reagent percentage, up to 100 for 100%. For equipment with lower reagent properties.
 		// Setting it to zero will disable the attribute from the game.
 
-		public static int S_LowerReg = 0;
-		public static int S_LowerRegEnchantment = 0;
+		public static int S_LowerReg = 100;
+		public static int S_LowerRegEnchantment = 10;
 
 		// Maximum amount of lower mana percentage, up to 100 for 100%. For equipment with lower mana properties.
 		// Setting it to zero will disable the attribute from the game.
 
-		public static int S_LowerMana = 40;
-		public static int S_LowerManaEnchantment = 8;
+		public static int S_LowerMana = 100;
+		public static int S_LowerManaEnchantment = 10;
 
 		// This setting between 0.5 and 3.0 (decimal format) will give a character that much hit points, mana, or stamina based
 		// on the attribute. So a strength of 100 will give a character 200 hit points if this is set at 2.0.
@@ -264,7 +264,7 @@ namespace Server
 
 		// If true, powerscrolls must be eaten in order 105 -> 110 -> 115 -> 120 -> 125
 
-		public static bool S_RequirePreviousPowerscroll = true;
+		public static bool S_RequirePreviousPowerscroll = false;
 
 
 		///////////////////////////////////////////////////////////////////////////////////////////////
@@ -273,7 +273,7 @@ namespace Server
 
 		// The percent chance an item will be unidentified and no less than 10 percent.
 
-		public static int S_GetUnidentifiedChance = 70;
+		public static int S_GetUnidentifiedChance = 10;
 
 		// If true, characters can only identify items (that require a double click) within their backpack.
 
@@ -313,7 +313,7 @@ namespace Server
 		// The percent of gold you get from creatures, treasure, cargo, museum searches, shoppes, and some quests
 		// between 5 (low) to 100 (high).
 
-		public static int S_GetGoldCutRate = 50;
+		public static int S_GetGoldCutRate = 80;
 
 		// The gold reward from bulletin board quests is modified below between 0 and 250 percent. It also modifies
 		// the thief note quests you get from whispering to the guildmaster, and the decorative items they steal.
@@ -394,7 +394,7 @@ namespace Server
 		// If you want to allow players to craft many items at once, and don't want the trade window screen
 		// having many buttons on it, then leave this set to false.
 
-		public static bool S_CraftButtons = false;
+		public static bool S_CraftButtons = true;
 
 		// The below value should be set to a whole number from 1-100, where the amount of resources one gets (ore,
 		// logs, hides, herbs, jars of body parts, meat, feathers, scales, wool, wheat, furs, fish, sand,
@@ -405,7 +405,7 @@ namespace Server
 		// successful resources are gathered (lumberjacking, mining, fishing, forensics, cooking, and inscription).
 		// Setting this greater than one will enable macroing.
 
-		public static int S_Resources = 10;
+		public static int S_Resources = 5;
 
 		// Increasing this number will increase the price of enhancing items with extraordinary tools that are used by
 		// guild members, when next to their guildmasters. This value is a percentage increase from the base price.
@@ -455,7 +455,7 @@ namespace Server
 		// to 100 will double the hit points of creatures (adding an additional 100% on top of their normal hit points).
 		// Setting it to 80 will increase their hit points by 80%...etc...
 
-		public static int S_HPModifier = 0;
+		public static int S_HPModifier = 200;
 
 		// These values represent the percentage of difficulty increase for dungeons with the below categories. The higher
 		// the number, the more difficult the monsters will become. So setting the difficult dungeons to 50, will increase
@@ -511,7 +511,7 @@ namespace Server
 		// value higher than 10 could mean that the paralyze cooldown is lower than its duration, 
 		// which can lead to frustrating fights as enemies can flee and chain-paralyze a character until they heal 
 		// enough to get back into the fight. 
-		public static double S_paralyzeDuration = 10.0;
+		public static double S_paralyzeDuration = 8.0;
 
 		///////////////////////////////////////////////////////////////////////////////////////////////
 		// 008 - MERCHANTS ////////////////////////////////////////////////////////////////////////////
@@ -744,7 +744,7 @@ namespace Server
 		// This number can be set from 0 to 30, which determines the number of days before you can bond
 		// a pet one tamed (default is 7).
 
-		public static int S_BondDays = 7;
+		public static int S_BondDays = 1;
 
 
 

@@ -60,27 +60,29 @@ namespace Server.Misc
 							InsideInn = true;
 					}
 
-					if ( m.Skills[SkillName.Camping].Value >= Utility.RandomMinMax( 1, 200 ) ){}
-					else if ( InsideInn ){}
-					else if ( Server.Items.BaseRace.NoFood( m.RaceID ) ){ m.Hunger = 20; }
-					else if ( Server.Items.BaseRace.NoFoodOrDrink( m.RaceID ) ){ m.Thirst = 20; m.Hunger = 20; }
+					// if (m.Skills[SkillName.Camping].Value >= Utility.RandomMinMax(1, 200)) { }
+					// else 
+					if (InsideInn) { }
+					else if (!InsideInn) { m.Thirst = 20; m.Hunger = 20; } // This should disable thirst & hunger entirely.
+					else if (Server.Items.BaseRace.NoFood(m.RaceID)) { m.Hunger = 20; }
+					else if (Server.Items.BaseRace.NoFoodOrDrink(m.RaceID)) { m.Thirst = 20; m.Hunger = 20; }
 					else
 					{
-						if ( m.Hunger >= 1 )
+						if (m.Hunger >= 1)
 						{
 							m.Hunger -= 1;
 							// added to give hunger value a real meaning.
-							if ( m.Hunger < 5 ){ m.SendMessage( "You are extremely hungry." ); m.LocalOverheadMessage(MessageType.Emote, 0x916, true, "I am extremely hungry."); }
-							else if ( m.Hunger < 10 ){ m.SendMessage( "You are getting very hungry." ); m.LocalOverheadMessage(MessageType.Emote, 0x916, true, "I am getting very hungry."); }
-						}	
+							if (m.Hunger < 5) { m.SendMessage("You are extremely hungry."); m.LocalOverheadMessage(MessageType.Emote, 0x916, true, "I am extremely hungry."); }
+							else if (m.Hunger < 10) { m.SendMessage("You are getting very hungry."); m.LocalOverheadMessage(MessageType.Emote, 0x916, true, "I am getting very hungry."); }
+						}
 						else
 						{
-							if ( m.Hits > 5 )
+							if (m.Hits > 5)
 								m.Hits -= 5;
-							if ( m.Mana > 2 )
+							if (m.Mana > 2)
 								m.Mana -= 2;
 
-							m.SendMessage( "You are starving to death!" );
+							m.SendMessage("You are starving to death!");
 							m.LocalOverheadMessage(MessageType.Emote, 0x916, true, "I am starving to death!");
 						}
 					}
@@ -123,8 +125,10 @@ namespace Server.Misc
 							InsideInn = true;
 					}
 
-					if ( m.Skills[SkillName.Camping].Value >= Utility.RandomMinMax( 1, 200 ) ){}
-					else if ( InsideInn ){}
+					// if (m.Skills[SkillName.Camping].Value >= Utility.RandomMinMax(1, 200)) { }
+					// else 
+					if (InsideInn) { }
+					else if (!InsideInn) { m.Thirst = 20; m.Hunger = 20; } // This should disable thirst & hunger entirely.
 					else if ( Server.Items.BaseRace.NoFoodOrDrink( m.RaceID ) ){ m.Thirst = 20; m.Hunger = 20; }
 					else if ( Server.Items.BaseRace.BrainEater( m.RaceID ) ){ m.Thirst = 20; }
 					else

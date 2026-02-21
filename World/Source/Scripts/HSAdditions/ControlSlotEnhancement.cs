@@ -51,25 +51,19 @@ namespace Server.Mobiles
 
             if (m.Skills[SkillName.Herding].Base >= 120)
                 m.FollowersMax += 2;
-
             if (m.Skills[SkillName.Herding].Base >= 100)
                 m.FollowersMax += 1;
-
             if (m.Skills[SkillName.Herding].Base >= 80)
                 m.FollowersMax += 1;
-
             if (m.Skills[SkillName.Herding].Base >= 60)
                 m.FollowersMax += 1;
 
             if ((m.Skills[SkillName.Veterinary].Base >= 120) && (m.Skills[SkillName.Druidism].Base >= 120) && (m.Skills[SkillName.Taming].Base >= 120))
                 m.FollowersMax += 2;
-
             if ((m.Skills[SkillName.Veterinary].Base >= 100) && (m.Skills[SkillName.Druidism].Base >= 100) && (m.Skills[SkillName.Taming].Base >= 100))
                 m.FollowersMax += 1;
-
             if ((m.Skills[SkillName.Veterinary].Base >= 80) && (m.Skills[SkillName.Druidism].Base >= 80) && (m.Skills[SkillName.Taming].Base >= 80))
                 m.FollowersMax += 1;
-
             if ((m.Skills[SkillName.Veterinary].Base >= 60) && (m.Skills[SkillName.Druidism].Base >= 60) && (m.Skills[SkillName.Taming].Base >= 60))
                 m.FollowersMax += 1;
 
